@@ -1,0 +1,23 @@
+{
+  "response_rows": 223758,
+  "width_count": 62,
+  "correlation_rows": 97443,
+  "inverse_rows": 1674,
+  "infeasible_inverse_rows": 288,
+  "equivalence_max_error": 3.3306690738754696e-16,
+  "beta": 0.7096073625259669,
+  "gain_upper_bound_r_nonnegative": 0.16440541388435614,
+  "inverse_95": {
+    "feasible": true,
+    "static_gamma": 0.9620062455989604,
+    "local_slope_rad": 0.0010876091664561577,
+    "compliance_rad_pa": 1.806482222994089e-05
+  },
+  "baseline_sigma_rad": 0.005902541825349482,
+  "negative_example": [
+    0.9991167367937623,
+    0.9967619767794229,
+    -0.00235476001433943
+  ],
+  "scope": "Conditional optical response; no structural calibration"
+}

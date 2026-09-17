@@ -1,0 +1,692 @@
+%% Paper B -- Solar Energy -- R1 source for clean and marked manuscripts.
+\documentclass[1p,times]{elsarticle}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\renewcommand{\ttdefault}{pcr}
+\usepackage[capitalise]{cleveref}
+\hypersetup{hidelinks,pdfauthor={Zhaohui Han and coauthors}}
+\ifdefined\REVIEWMARKED
+  \usepackage{lineno}
+  \newcommand{\reviewtag}[1]{\marginpar{\raggedright\scriptsize #1}}
+\else
+  \newcommand{\reviewtag}[1]{}
+\fi
+\graphicspath{{figures/}}
+\journal{Solar Energy}
+
+\begin{document}
+\begin{frontmatter}
+\title{Error cone intercept factor of large aperture parabolic troughs under
+altitude dependent wind loading}
+\author[a]{Zhaohui Han\corref{cor1}}
+\ead{hanzhaohui@sepco3.com}
+\author[a]{Zengli Dai}
+\author[a]{Renwei Pan}
+\author[a]{Yu Xie}
+\author[a]{Chao Zhu}
+\affiliation[a]{organization={SEPCOIII Electric Power Construction Co., Ltd.},
+ city={Qingdao}, postcode={266100}, state={Shandong}, country={China}}
+\cortext[cor1]{Corresponding author.}
+
+\begin{abstract}
+Lower wind pressure does not necessarily improve light interception by a
+parabolic-trough collector: the outcome also depends on how wind-induced
+mirror slope combines with existing optical errors. This study prescribes
+the wind-slope input and derives the conditions under which reducing it
+increases or decreases the geometric intercept factor. A classical
+error-cone model provides the calculation, and Monte Carlo SolTrace
+calculations cross-check prescribed-error propagation in 18 cases.
+Nonnegative correlation between static and wind slope gives a nonnegative
+intercept change under the stated Gaussian assumptions. Negative correlation
+can reverse the effect: an illustrative 8.6\,m/80\,mm case loses 0.00236 in
+intercept when wind slope decreases. The calculation is also inverted to
+find allowable wind slope for a target intercept. For the same geometry,
+an illustrative target of 0.95 permits 1.088\,mrad local wind slope under
+quadrature; some geometry--target combinations are statically infeasible.
+These results define conditional optical responses and design requirements,
+without calibrating structural compliance or predicting annual energy yield.
+
+\end{abstract}
+\begin{keyword}
+parabolic trough collector \sep intercept factor \sep error cone \sep
+Monte Carlo ray tracing \sep wind load \sep altitude
+\end{keyword}
+\end{frontmatter}
+\ifdefined\REVIEWMARKED\linenumbers\fi
+
+\section{Introduction}
+\label{sec:intro}
+A parabolic-trough field links single-axis tracking collectors in loops; each collector comprises a parabolic reflector, focal-line receiver, support structure, and drive \cite{FernandezGarcia2010}. Key descriptors include aperture width \(W\), collector length, focal length or rim angle, receiver diameter \(D\), concentration ratio, reflectance, tracking error, and mirror slope error \cite{FernandezGarcia2010}. Current development targets higher temperatures and efficiency with lower solar-field cost \cite{Fredriksson2021}. At fixed aperture area, wider collectors require fewer assemblies, drives, and controls \cite{Dersch2020}; a 7.5--10 m scenario projected 25\% fewer absorber tubes and fewer collectors, although supports became more massive \cite{Dieckmann2017}. Larger-aperture designs can reduce receiver and piping length, pump count, and heat-transfer-fluid inventory \cite{Canavarro2014}, while an above-8 m concept projected lower installed cost per aperture and operation above 500 $^\circ$C with molten salt or direct steam \cite{Marcotte2014}. Molten salt progressed from field assessment \cite{Kearney2003} to a 3.5 MWth demonstration \cite{Dicke2024}, and a DLR--IRENA scenario projected power-block efficiency increasing from about 39\% to 43\% \cite{Dersch2020}. These incentives favor larger apertures, but unless receiver diameter scales accordingly, higher concentration narrows the optical margin and increases sensitivity to optical error.
+
+Recent CSP development in China is concentrated in western provinces, including Qinghai \cite{Lynch2025}. At Delingha, a dynamic model of the 50 MW trough field was checked against operating data \cite{Lengge2022}; industry sources separately report an 8.6 m molten-salt pilot there \cite{CGN2026} and a distinct RT86 demonstration loop \cite{LongtengRT862025}. Altitude effects must be separated by pathway. Clear-sky irradiance models use site pressure \cite{Gueymard2008}, but resource-side effects are outside scope. Receiver heat-transfer optimization is distinct \cite{Ou2022}, while convective heat loss, annual generation, and techno-economics are treated in the companion study \cite{PaperA}. Golmud (2801 m) is used only as a controlled elevation reference: temperature and wind speed are fixed so elevation changes only the density contribution to dynamic pressure. This is not a time-resolved meteorological or full-site assessment. The question is how that density change propagates through wind loading and prescribed slope error to the intercept factor of a large-aperture collector.
+
+Established trough models represent optical losses through composite effective-efficiency factors \cite{Forristall2003} or constant derates combined with incidence-angle and geometric losses \cite{Wagner2011}. Classical line-focus formulations estimate interception from prescribed angular-error budgets \cite{Bendt1979}, while random and non-random errors require distinct tolerances \cite{Guven1986}. FirstOPTIC computes intercept analytically from first-principle treatment of optical-error sources \cite{ZhuLewandowski2012}, whereas SolTrace provides numerical ray tracing \cite{Wendelin2003}. Large-aperture collector--receiver combinations have been studied under concentrator, receiver, and tracking errors \cite{MalanKumar2022EnTech}, including optical--thermal comparisons across aperture and absorber diameter \cite{MalanKumar2021IJER}. These optical methods propagate prescribed geometry and error budgets but do not by themselves map environmental loading into geometry-resolved errors. Wind response is configuration dependent: loads vary with wind direction, pitch angle, and array position \cite{Winkelmann2020}; multiphysics models propagate wind-induced deformation into optical loss \cite{Zhang2020}; and large-aperture wind--structure interaction has been compared with a EuroTrough-class collector \cite{MalanKumar2022RenEn}. Field studies characterize turbulent support loads \cite{Egerer2024}, torsional angular misalignment \cite{Stanislawski2025}, and local slope deviations \cite{Prahl2013}. These distinct quantities do not calibrate \(c_w\) or \(a\); both remain scenario parameters. Taken together, the nearest studies do not provide the specific mapping examined here: altitude-dependent air density, at fixed temperature and wind speed, through dynamic pressure and prescribed wind-induced slope-error scenarios, to an aperture- and receiver-resolved intercept factor.
+
+This study couples classical error-cone optics to a controlled pressure
+ratio through prescribed wind-slope inputs. Its contribution is the
+conditional response: a correlation-dependent sign criterion, a Gaussian
+gain bound for nonnegative correlation, and inverse slope and
+effective-compliance requirements. The dimensionless integral is an
+equivalent form of classical optics. Eighteen SolTrace cases cross-check
+prescribed-error propagation, including a negative-gain counterexample and
+an inverse boundary; they do not validate physical deformation or
+$c_w$ and $a$. Aperture, receiver diameter, static slope and correlation
+are examined directly, with coefficient and wind-speed scenarios providing
+supplementary comparisons. Here $\gamma$ is the instantaneous
+normal-incidence geometric intercept factor under prescribed optical errors;
+reflectivity, transmittance, soiling, row shadowing, end losses and tracking
+availability are excluded. The resulting optical requirements are conditional,
+not calibrated structural laws or predictions of site performance.
+
+\section{Methods}
+\label{sec:methods}
+\subsection{Geometry and aperture-weighted intercept}
+For a trough cross-section $y=x^2/(4f)$, let $x$ denote the transverse
+aperture coordinate (m), $f$ the focal length (m), $W$ the aperture width (m),
+and $D$ the absorber outer diameter (m). With $x=2f\tan(\varphi/2)$,
+the rim at $x=W/2$ gives
+\begin{equation}
+ \varphi_r=2\arctan\!\left(\frac{W}{4f}\right).
+ \label{eq:geometry}
+\end{equation}
+The inverse tangent in Eq.~\ref{eq:geometry} is a single trigonometric
+operator applied to $W/(4f)$. The geometric concentration ratio is
+\begin{equation}
+ C=\frac{W}{\pi D}.
+ \label{eq:concentration}
+\end{equation}
+A mirror element at rim coordinate $\varphi$ is a distance
+$s=f\sec^2(\varphi/2)$ from the focus. The receiver radius $R=D/2$ therefore
+subtends the exact half-angle $\arcsin(R/s)$. Its small-angle approximation,
+used in the calculation, is
+\begin{equation}
+ \Delta\theta(\varphi)=\frac{R\cos^2(\varphi/2)}{f}.
+ \label{eq:acceptance}
+\end{equation}
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=0.90\linewidth]{Figure_1_geometry_schematic.pdf}
+ \caption{Parabolic-trough geometry and the local acceptance and error cones.
+ The receiver radius is exaggerated for clarity.}
+ \label{fig:schematic}
+\end{figure}
+
+Independent zero-mean Gaussian optical terms are combined by their variances,
+\begin{equation}
+ \sigma_{\mathrm{tot}}^2=\sigma_{\mathrm{sun}}^2+
+ (2\sigma_{\mathrm{slope}})^2+\sigma_{\mathrm{spec}}^2+
+ \sigma_{\mathrm{track}}^2,
+ \label{eq:budget}
+\end{equation}
+where the factor two converts a mirror-normal slope error to reflected-ray
+error. Equal increments of rim angle do not represent equal aperture area;
+$\mathrm{d}x=f\sec^2(\varphi/2)\mathrm{d}\varphi$. The common
+factor $f$ cancels on normalization. The aperture-weighted
+intercept factor is consequently
+\begin{equation}
+ \gamma=\frac{\int_0^{\varphi_r}
+ \operatorname{erf}\!\left[\Delta\theta(\varphi)/
+ (\sqrt{2}\sigma_{\mathrm{tot}})\right]
+ \sec^2(\varphi/2)\,\mathrm{d}\varphi}
+ {\int_0^{\varphi_r}\sec^2(\varphi/2)\,\mathrm{d}\varphi}.
+ \label{eq:gamma}
+\end{equation}
+All angular-error widths are transverse standard deviations in radians;
+$\sigma_{\mathrm{sun}}$, $\sigma_{\mathrm{spec}}$, and $\sigma_{\mathrm{track}}$
+refer to ray angles, whereas $\sigma_{\mathrm{slope}}$ refers to mirror normals.
+Equation~\ref{eq:gamma} is evaluated using 400 uniform rim-angle intervals.
+An aperture-coordinate implementation uses 160-point Gauss--Legendre
+quadrature; adaptive integration provides an additional equivalence check. The two numerical
+implementations agree within $10^{-6}$ over the checked scenarios. A deterministic angular bias $\mu$ is
+evaluated with the symmetric displaced-normal probability
+$\{\operatorname{erf}[(\Delta\theta+\mu)/(\sqrt2\sigma)]+
+\operatorname{erf}[(\Delta\theta-\mu)/(\sqrt2\sigma)]\}/2$, where $\sigma$
+contains only the random ray-angle terms. The main aperture sweep fixes
+$\varphi_r=80^\circ$ and recalculates $f=W/[4\tan(40^\circ)]$ at every $W$.
+The separate static/wind SolTrace benchmark uses the tabulated focal lengths
+1.71, 2.23, and 2.56\,m; its rim-angle cases instead recalculate $f$.
+Consequently, benchmark and fixed-rim sweep values should not be interchanged.
+
+\subsection{Linear response definition and controlled pressure ratio}
+\label{sec:wind}
+For an unchanged load pattern and support state, let the linearized equilibrium
+be $K(W)\Delta d=q f_0(W)$, where $K$ is the structural stiffness operator,
+$\Delta d$ the generalized displacement vector, and $f_0$ the generalized
+load vector per unit pressure. Let $B$ map displacement to transverse
+mirror-normal slope. Their component units depend on the chosen generalized
+coordinates; the product $h=B K^{-1}f_0$ is a unit-pressure slope field
+(rad\,Pa$^{-1}$). With normalized aperture weighting $\langle\cdot\rangle$, define
+\begin{equation}
+ s_w=qJ(W),\qquad J(W)=\sqrt{\langle(h-\langle h\rangle)^2\rangle}.
+ \label{eq:linear}
+\end{equation}
+This definition applies to stable, small-displacement, quasi-static linear
+response with pressure-independent stiffness, fixed boundary conditions and
+fixed normalized pressure distribution. It does not include changes of
+attitude, load pattern, contact, stow state, or dynamic amplification. $J$ has
+units rad\,Pa$^{-1}$ and is unknown here. A nonzero mean slope is a separate
+bias; it is not included in this centered standard deviation. A numerical value of $J$ requires a specified structural model or measured
+slope response; neither is assigned here.
+
+Pressure follows $p(z)=101325(1-2.25577\times10^{-5}z)^{5.25588}$\,Pa
+and $\rho=p/(R_aT)$, with $R_a=287.05$\,J\,kg$^{-1}$\,K$^{-1}$ and a
+common prescribed $T=293.15$\,K \cite{USATM1976}. Thus the standard pressure
+profile is combined with fixed temperature, rather than a site weather record.
+At common wind speed $v$, $q=\rho v^2/2$ and
+\begin{equation}
+ \beta=\frac{q_H}{q_0}=\frac{\rho_H}{\rho_0}\simeq0.710,
+ \qquad s_H=\beta s_0,\qquad H=2801\,\mathrm{m}.
+ \label{eq:beta}
+\end{equation}
+The corresponding densities are approximately 1.204 and 0.854\,kg\,m$^{-3}$.
+Equation~\ref{eq:beta} is conditional on the unchanged linear response in
+Eq.~\ref{eq:linear}; reduced density alone cannot determine the unknown
+sea-reference slope $s_0$. The main calculation therefore takes $s_0$ directly
+as input. Supplementary scenarios use the interface $J=c_w(W/5.77\,\mathrm{m})^a$. $c_w=J(5.77\,\mathrm{m})$ under that
+assumption, and $a=\mathrm{d}\ln J/\mathrm{d}\ln W$ only when the power law
+holds locally. Neither is calibrated or independently validated.
+
+\subsection{Dimensionless response and correlation boundary}
+\label{sec:theory}
+Write $\sigma_b^2=\sigma_o^2+4s_g^2$, where
+$\sigma_o^2=\sigma_{\mathrm{sun}}^2+\sigma_{\mathrm{spec}}^2+
+\sigma_{\mathrm{track}}^2$ and $s_g$ is the adopted static mirror slope.
+For independent zero-mean Gaussian static and wind errors, define
+$t=\tan(\varphi_r/2)$, $\xi=2x/W$, $u=2s_0/\sigma_b$, and
+$\kappa=R/(\sqrt2 f\sigma_b)$. The dimensionless form of
+Eq.~\ref{eq:gamma} is
+\begin{equation}
+ F(\kappa,u)=\int_0^1\operatorname{erf}
+ \left[\frac{\kappa}{(1+t^2\xi^2)\sqrt{1+u^2}}\right]\mathrm{d}\xi,
+ \quad \Delta\gamma=F(\kappa,\beta u)-F(\kappa,u).
+ \label{eq:dimensionless}
+\end{equation}
+This is a coordinate and scale transformation of the classical integral.
+It separates geometric acceptance from the prescribed error amplitude.
+The full substitution and independent numerical checks are in Supplement S1.
+
+If static and wind errors are jointly zero-mean Gaussian with correlation
+$r\in[-1,1]$, unchanged under pressure scaling, their marginal ray variance is
+\begin{equation}
+ \sigma^2(s,r)=\sigma_o^2+4(s_g^2+s^2+2r s_gs).
+ \label{eq:covariance}
+\end{equation}
+Correlation is a prescribed joint-distribution parameter, not a measured
+spatial correlation length or map. For $s_0>0$, $0<\beta<1$, positive
+acceptance and nondegenerate widths, $\gamma$ decreases strictly with
+$\sigma$. Consequently,
+\begin{equation}
+ \operatorname{sign}(\Delta\gamma)=
+ \operatorname{sign}\{s_0(1+\beta)+2rs_g\}.
+ \label{eq:sign}
+\end{equation}
+At $s_0=0$ or $\beta=1$, the change is zero. When $s_g>0$, the zero-gain
+boundary is $r_c=-s_0(1+\beta)/(2s_g)$, if it lies in $[-1,1]$.
+Negative correlation can therefore make a smaller wind term reduce
+interception by removing cancellation of static error.
+
+For this centered Gaussian model only, $r\ge0$ implies
+$\beta\le\sigma_H/\sigma_0\le1$. A geometry-independent upper bound follows:
+\begin{equation}
+ 0\le\Delta\gamma\le B(\beta)=\operatorname{erf}(a_*)-
+ \operatorname{erf}(\beta a_*),\qquad
+ a_*^2=\frac{\ln(1/\beta)}{1-\beta^2}.
+ \label{eq:bound}
+\end{equation}
+The continuous limit is $B(1)=0$. At the prescribed density ratio,
+$B\simeq0.164$, a weak mathematical bound, not an achievable design gain or
+confidence limit. It does not apply to negative correlation or to independent
+systematic bias. The displaced-normal expression in Section 2.1 remains a
+separate bias model. Complete proofs, assumptions, and limiting cases are
+provided in Supplement S1.
+
+\subsection{Inverse optical requirements}
+\label{sec:inverse}
+Let $G(\sigma)$ denote Eq.~\ref{eq:gamma} at fixed geometry. For the
+quadrature case $r=0$, a specified target $\gamma_*$ is statically infeasible
+when $G(\sigma_b)<\gamma_*$. Otherwise solve
+$G(\sigma_{\mathrm{req}})=\gamma_*$ and obtain
+\begin{equation}
+ s_{\mathrm{allow}}=\tfrac12\sqrt{\sigma_{\mathrm{req}}^2-\sigma_b^2},
+ \qquad J_{\max}(z)=\frac{s_{\mathrm{allow}}}{q(z)}.
+ \label{eq:inverse}
+\end{equation}
+The equality case permits zero additional wind variance. These limits apply
+to the prescribed Gaussian budget, not every distribution with the same RMS.
+The local allowable optical slope is the same at both elevations; only the
+pressure-to-slope compliance allowance changes. At elevation $H$, the
+corresponding allowable sea-reference amplitude is $s_{\mathrm{allow}}/\beta$.
+For a positive slope allowance, $J_{\max}(H)/J_{\max}(0)=1/\beta$ does not express an optical gain or
+a relaxation of local mirror precision. Coherent bias and negative correlation
+need their own inversion and are not assigned Eq.~\ref{eq:inverse}.
+
+\begin{table}[t]
+\centering\small
+\caption{Prescribed inputs and numerical ranges. Targets and slope ranges are
+illustrative requirements/scenarios, not standards or measured distributions.}
+\label{tab:parameters}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule
+Input & Values & Interpretation \\\midrule
+$W$ & 5.77--8.60 m & 61 uniform points plus 7.50 m (62 total) \\
+$D$ & 70, 80, 90 mm & specified receiver outer diameters \\
+$\varphi_r$ & $80^\circ$ & fixed-rim main maps; 75/85-degree sensitivity checks \\
+$s_g$ & 2, 2.5, 3 mrad & mirror-normal slope SD; adopted static scenarios \\
+$s_0$ & 0--8 mrad & mirror-normal slope SD; 401 sea-reference amplitudes \\
+$r$ & $-1$ to 1 & 81 values; three widths, 80 mm, 2.5 mrad \\
+$\sigma_{\rm sun}$ & 2.8 mrad & prescribed Gaussian sun-angle SD \\
+$\sigma_{\rm spec}$ & 1.0 mrad & prescribed specular ray-angle SD \\
+$\sigma_{\rm track}$ & 1.0 mrad & prescribed tracking ray-angle SD \\
+$\gamma_*$ & 0.90/0.95/0.98 & illustrative design targets, not standards \\
+$T$; $H$ & 293.15 K; 2801 m & controlled comparison with sea level \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Monte Carlo propagation cross-checks}
+\label{sec:soltrace}
+The PySolTrace interface to the SolTrace ray-tracing core represents a
+150\,m loss-free mirror, a 152\,m absorbing receiver and a 152\,m spill
+tally plane at normal incidence. The receiver and tally extend 1\,m beyond
+each mirror end, providing longitudinal margin for the transverse-interception
+comparison. These idealized dimensions are numerical settings, not a
+commercial collector specification; a longitudinal-length convergence
+study is not claimed. The incident Gaussian width is
+$\sqrt{2.8^2+1.0^2}$\,mrad and specularity is a 1.0\,mrad ray-angle width.
+Mirror-normal slope is doubled by reflection. For correlated cases, the
+covariance-combined total mirror-slope SD is supplied once, without adding
+the wind term again. SolTrace samples the equivalent Gaussian marginal;
+it does not reproduce or validate a spatial structural deformation field.
+
+The cross-check comprises 12 baseline configurations and three paired
+configurations, giving 18 cases. Each pair uses $W=8.6$\,m, $D=80$\,mm
+and $\varphi_r=80^\circ$. Pair A tests negative correlation ($r=-1$,
+$s_0\simeq1.862$\,mrad), pair B tests the exact quadrature inverse of
+$\gamma_*=0.95$, and pair C tests $u=3$ ($s_0\simeq8.854$\,mrad),
+beyond the main 0--8\,mrad map. Exact inputs are in Supplement S2.
+Each paired state is evaluated with five common random seeds. Case means
+use approximate 95\% Student intervals with four degrees of freedom;
+paired-change intervals use the five within-seed differences.
+
+Runs use $5\times10^5$ effective mirror hits per seed. Both states of a
+pair are increased to $2\times10^6$ hits when either a case-mean or
+paired-change interval half-width exceeds $10^{-3}$. The fixed acceptance
+limits are 0.002 for maximum absolute intercept residual, 0.001 for RMSE,
+and 0.002 for absolute paired-change residual. Receiver plus spill counts
+must equal the mirror-hit count, which must match the requested count.
+Intervals describe sampling only; coverage of the analytical value is
+not the acceptance criterion. Supplement S2 reports the seeds, exact
+counts, runtime identifiers, escalation and tally diagnostics, and a
+single-case sampling repeat. That repeat is not a global convergence bound.
+
+\subsection{Analysis matrix and reproducibility}
+\label{sec:matrix}
+The main quadrature map contains 223,758 rows, the correlation map 97,443
+rows and the inverse table 1,674 rows, using Table~\ref{tab:parameters}.
+No probability is assigned to scenario values. Supplement S3 reports
+243 prescribed coefficient--exponent--wind-speed combinations for each
+of quadrature, positive correlation and coherent bias. It also compares
+$a$ at fixed $c_w$. Factor-level means describe the chosen scenario
+ranges, not variance decompositions. Acceptance and the unknown response
+$J(W)$ both vary with aperture, so these calculations do not establish
+a universal super-linear aperture benefit.
+
+\section{Industrial context and evidence limitations}
+\label{sec:calibration}
+The industrial sources are non-peer-reviewed deployment reports, not
+independent optical or structural validation datasets. The CGN release
+\cite{CGN2026} reports an 8.6\,m aperture and operating-temperature
+capability, but does not directly report the receiver diameter or a
+traceable intercept measurement. The receiver diameter cannot be recovered
+from a concentration ratio whose convention is unspecified. The RT86
+industry source \cite{LongtengRT862025} supplies deployment context;
+its detailed original test record is unavailable for verification.
+Table~\ref{tab:industry} summarizes the usable evidence. The full
+source register is provided in Supplement S3.
+
+Because these sources do not provide traceable intercept measurements
+with documented conditions and uncertainty, no quantitative calibration
+is performed against them. The static mirror-slope SD of 2.5\,mrad is
+an adopted scenario, not an identified gravity-only deformation. At
+$W=8.6$\,m and the benchmark focal length $f=2.56$\,m, the model gives
+static intercepts of 0.9621 and 0.9787 for 80 and 90\,mm receivers.
+For the fixed-$80^\circ$ geometry ($f\simeq2.562$\,m), the corresponding
+values are 0.9620 and 0.9786. These are model predictions, not measured
+industrial performance or goodness-of-fit statistics.
+
+\begin{table}[t]\centering\small
+\caption{Industrial deployment context and evidence limits. NR: not reported
+in the cited accessible text. UV: detailed original source not verified.
+Operating capability is not an intercept-test condition.}
+\label{tab:industry}
+\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule
+Item & CGN corporate release & RT86 industry material \\\midrule
+Source type & non-peer-reviewed corporate news & non-peer-reviewed deployment report \\
+Aperture & 8.6 m reported & 8.6 m deployment context \\
+Receiver / intercept / test uncertainty & NR / NR / NR & UV / UV / UV \\
+Role in this study & deployment context only & deployment context only \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\section{Results}
+\label{sec:results}
+\subsection{Static aperture and receiver diameter}
+At a fixed 80$^\circ$ rim angle and the static central error budget, increasing
+aperture reduces the receiver's angular acceptance. For a 70\,mm receiver,
+$\gamma$ decreases from 0.991 at 5.77\,m to 0.934 at 8.60\,m. At 8.60\,m,
+increasing the receiver to 80 and 90\,mm raises $\gamma$ to 0.962 and 0.979.
+This result is geometrical and does not include reflectance, transmittance,
+soiling, shading, or end losses.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=0.88\linewidth]{Figure_2_static.pdf}
+ \caption{Static analytical intercept factor over the continuous aperture grid
+ for three receiver outer diameters.}
+ \label{fig:static}
+\end{figure}
+
+\subsection{Analytical--SolTrace agreement}
+\label{sec:validationresults}
+Across all 18 prescribed-error cases, the maximum absolute intercept
+residual is $1.83\times10^{-4}$ and RMSE is $1.20\times10^{-4}$.
+The maximum absolute paired-change residual is $3.70\times10^{-5}$.
+All fixed numerical acceptance criteria are satisfied. The 12 baseline
+mean residuals are positive, with a mean signed residual of
+$1.29\times10^{-4}$. This small positive numerical offset is below
+the residual tolerance; the comparison is not evidence of zero bias.
+The case and paired statistics appear in Tables~\ref{tab:soltrace}
+and \ref{tab:paired}. Run-level diagnostics are in Supplement S2.
+These results support propagation of the prescribed Gaussian marginals,
+not their structural origin.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.98\linewidth]{Figure_3_validation.pdf}
+\caption{Analytical--SolTrace residuals for 18 registered cases. Error bars
+are approximate 95\% Student intervals of case means. Cases 1--12 are baseline configurations; 13--18 are targeted paired cases. Dashed lines show
+the fixed residual limit. The supplementary register gives all geometries,
+seeds, counts and paired-gain intervals.}
+\label{fig:soltrace}\end{figure}
+
+\begin{table}[t]\centering\small
+\caption{Targeted paired cases. State suffix is elevation in metres. Residual is $\gamma_{\rm SolTrace}-\gamma_{\rm analytical}$. Half-width
+is the approximate 95\% Student interval of the selected five-run mean.}
+\label{tab:soltrace}
+\begin{tabular}{@{}l r r r r@{}}\toprule
+Case & Analytical & SolTrace & 95\% CI half-width & Residual \\\midrule
+A--0 & 0.999117 & 0.999126 & 0.000035 & 0.000010 \\
+A--2801 & 0.996762 & 0.996772 & 0.000083 & 0.000010 \\
+B--0 & 0.950000 & 0.950155 & 0.000499 & 0.000155 \\
+B--2801 & 0.956049 & 0.956167 & 0.000502 & 0.000118 \\
+C--0 & 0.510894 & 0.510901 & 0.000425 & 0.000006 \\
+C--2801 & 0.645322 & 0.645350 & 0.000371 & 0.000027 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Within-seed intercept changes (2801 m minus sea level).
+The relative change is $100\Delta\gamma_{\rm analytical}/\gamma_{0,\rm analytical}$,
+not an annual-energy gain. Intervals describe five paired differences.
+Pair C is a larger-error propagation check outside the main slope range.}
+\label{tab:paired}
+\begin{tabular}{@{}l r r r r@{}}\toprule
+Pair & Analytical $\Delta\gamma$ & SolTrace $\Delta\gamma$ & Relative (\%) & 95\% CI half-width \\\midrule
+A & -0.002355 & -0.002355 & -0.236 & 0.000078 \\
+B & 0.006049 & 0.006012 & 0.637 & 0.000100 \\
+C & 0.134428 & 0.134449 & 26.312 & 0.000231 \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Response and correlation boundaries}
+\label{sec:response}
+The response map in Fig.~\ref{fig:response} specifies slope amplitude directly,
+so no assumed structural coefficient determines its horizontal axis. For
+$r=0$, pressure reduction produces nonnegative gain; it vanishes at zero
+wind error. Its formal large-error limit is also zero because both
+intercepts vanish. That mathematical limit does not extend the small-angle
+physical model to arbitrary errors. Receiver acceptance and error amplitude
+together determine the response, so monotonic growth of gain with wind error
+cannot be presumed over an unlimited interval.
+
+At $s_0\simeq1.862$\,mrad and $s_g=2.5$\,mrad, the sign boundary is
+$r_c\simeq-0.637$. For $r=-1$, the 8.6\,m/80\,mm analytical intercept
+decreases from 0.999117 to 0.996762, giving $\Delta\gamma=-0.002355$.
+The smaller wind term cancels less static error. Pair A cross-checks
+the equivalent Gaussian propagation of this counterexample. It is a
+mathematically admissible prescribed distribution, not evidence that an
+installed collector has perfect negative correlation. Conversely, $r\ge0$
+ensures nonnegative gain under the stated assumptions and the weak upper
+bound of Eq.~\ref{eq:bound}. Neither conclusion applies automatically to a
+coherent angular bias.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.98\textwidth]{Figure_4_response_correlation.pdf}
+\caption{Conditional response versus prescribed sea-reference wind slope.
+Columns correspond to 5.77, 7.50 and 8.60 m. Upper panels: quadrature with
+70/80/90 mm receivers and 2.5 mrad static slope. Lower panels: signed gain
+for an 80 mm receiver versus correlation; dashed curves show the zero-gain
+criterion, within its admissible range. No structural response is fitted.}
+\label{fig:response}\end{figure*}
+
+\subsection{Inverse slope and compliance limits}
+\label{sec:inverseresults}
+For $W=8.6$\,m, $D=80$\,mm and $s_g=2.5$\,mrad, the static intercept
+is approximately 0.9620. The illustrative 0.95 target allows 1.088\,mrad local
+wind slope. At 2801\,m that is equivalent to 1.533\,mrad at the
+sea-reference pressure. At a common 10\,m\,s$^{-1}$ wind speed,
+$J_{\max}(0)=1.81\times10^{-5}$\,rad\,Pa$^{-1}$ and the high-elevation
+compliance limit is 40.9\% larger. This ratio follows directly from $J_{\max}(H)/J_{\max}(0)=1/\beta$.
+The local optical slope limit is unchanged; the larger compliance allowance
+is distinct from an intercept increase or relaxed local optical precision.
+
+Figure~\ref{fig:inverse} shows the illustrative 0.90/0.95/0.98 requirements.
+The complete diameter/static-slope grid has 288 statically infeasible rows
+out of 1,674; these rows have no additional wind-error allowance. For example,
+the 8.6\,m/80\,mm central static budget cannot meet 0.98 even at zero wind.
+Pair B checks the 0.95 inverse boundary, while pair C checks propagation at
+$u=3$, outside the 0--8\,mrad main-map interval.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.98\linewidth]{Figure_5_inverse.pdf}
+\caption{Allowable local wind slope under quadrature at 2.5 mrad static slope.
+Panels (a)--(c) correspond to 70, 80 and 90 mm receivers. Missing curve
+segments are statically infeasible, not zero-tolerance feasible points.
+Targets are illustrative requirements; local optical limits do not change
+with elevation. The full table also includes 2 and 3 mrad static slopes.}
+\label{fig:inverse}\end{figure}
+
+\subsection{Sensitivity to aperture-response exponent, wind speed, rim angle, and bias}
+\label{sec:legacy}
+Supplement S3 reports the prescribed $c_w/a$ scenarios. For $W=8.6$\,m,
+$D=80$\,mm, $s_g=2.5$\,mrad, $v=10$\,m\,s$^{-1}$ and
+$c_w=1.7\times10^{-5}$\,rad\,Pa$^{-1}$, changing $a$ alone from
+1 to 1.5 and 2 gives quadrature intercept changes of 0.01226, 0.01860
+and 0.02802. These compare assumed compliance functions, not measured
+structural responses. Endpoint ratios, local logarithmic slopes and
+convexity describe different properties; no universal super-linear
+aperture benefit is inferred.
+
+At the same central inputs with $a=1.5$, the 5, 10 and
+15\,m\,s$^{-1}$ cases give sea-level intercepts of 0.9599, 0.9255 and
+0.7858, compared with 0.9609, 0.9441 and 0.8676 at 2801\,m.
+The absolute changes are 0.001068, 0.018601 and 0.081781
+(relative changes 0.111\%, 2.010\% and 10.407\%).
+The separation increases over these selected wind speeds because the
+prescribed wind slope scales with $q\propto v^2$. This finite scenario
+comparison is not a site-frequency-weighted robustness assessment or
+a general monotonicity result for arbitrary wind error.
+
+For the 8.6\,m/80\,mm static case, changing the rim angle from
+75$^\circ$ to 80$^\circ$ and 85$^\circ$ changes the intercept from
+0.9526 to 0.9620 and 0.9685. Focal length is recalculated in each case.
+The fixed-80$^\circ$ main sweep therefore isolates one geometry family
+rather than establishing universal aperture scaling.
+
+Coherent bias uses the displaced-normal probability of Section 2.1,
+separately from correlated random slope. Supplement S3 provides its
+absolute and relative changes for the prescribed ranges; the
+nonnegative-correlation Gaussian bound is not applied to that bias model.
+
+\section{Discussion}
+\label{sec:discussion}
+\subsection{Physical interpretation of the conditional response}
+The sign criterion identifies when pressure reduction changes interception
+without assigning an unmeasured stiffness. Negative correlation can make
+static and wind slope cancel; reducing the wind term then removes part
+of that cancellation and lowers interception. Reduced density alone is
+therefore not sufficient for optical improvement. For nonnegative
+correlation, the Gaussian upper bound is deliberately weak and does
+not predict an attainable collector gain.
+
+\subsection{Structural design interface}
+In Eq.~\ref{eq:linear}, torsional and bending stiffness, support spacing,
+boundary conditions and load-transfer geometry act through $K$, $B$
+and $f_0$, thereby changing $J(W)$. Increasing stiffness can reduce the
+pressure-to-slope response; altering the support layout can change both
+its magnitude and aperture dependence. Structural mass has no independent
+role in this quasi-static relation unless it accompanies a change in
+stiffness or load response. Inertia and dynamic amplification are excluded.
+The inverse limits provide optical targets for a future structural design,
+not a completed structural optimization. A calculated or measured slope
+field can be compared with these limits only after matching its
+distribution, centering, aperture weighting and operating state.
+Effective compliance and local optical tolerance remain distinct quantities.
+
+\subsection{From instantaneous interception to annual performance}
+An instantaneous intercept response could enter a collector energy model
+as a time-dependent optical multiplier after coupling the slope response
+to time-resolved wind, incidence angle, stow state and availability.
+Annual evaluation additionally requires DNI, temperature, soiling,
+field losses and the thermal model. No such annual weighting is
+performed here. The companion study \cite{PaperA} provides thermal
+and economic context; instantaneous $\Delta\gamma$ alone does not
+establish annual energy or economic benefit.
+
+\subsection{Limitations}
+\label{sec:limits}
+No FEA, independent deformation map, experimental test or industrial
+calibration is available. Actual $J(W)$ and its aperture dependence
+remain unknown. The joint Gaussian model does not reproduce spatial
+modes, non-Gaussian tails, arbitrary bias, wind direction, collector
+attitude, turbulence, stow behavior or nonlinear stiffness. Dynamic
+aeroelastic response and inertia are outside the quasi-static formulation.
+The main aperture sweep fixes the rim angle at 80$^\circ$; the
+75$^\circ$/85$^\circ$ cases are sensitivity checks, not a complete
+focal-geometry optimization.
+
+The fixed-temperature and common-wind comparison does not sample site
+meteorology. SolTrace assesses prescribed optical marginals and idealized
+geometry; agreement does not validate their occurrence in a collector.
+Industrial sources remain deployment context with the NR/UV limits of
+Table~\ref{tab:industry}. Reflectance, glazing, soiling, row shadowing,
+operational end losses and tracking availability are excluded. These
+restrictions bound the conditional mathematical results and inverse
+requirements, and preclude a universal structural or field-performance law.
+
+\section{Conclusions}
+\label{sec:conclusions}
+Lower wind pressure does not by itself guarantee a higher geometric
+intercept factor. For the prescribed jointly centered Gaussian model,
+the sign of the change is determined by $s_0(1+\beta)+2rs_g$.
+A negative-correlation example gives an intercept loss of 0.00236
+despite reduced wind slope. A gain bound was derived for nonnegative
+correlation; its domain excludes coherent bias and it is not a design-gain
+prediction.
+
+The inverse calculation translates an intercept requirement into an
+allowable local wind-slope budget and identifies statically infeasible
+targets. For an illustrative 0.95 target, the 8.6\,m/80\,mm geometry
+allows 1.088\,mrad with the adopted static budget. The 40.9\% larger
+effective-compliance allowance at 2801\,m follows from the pressure
+ratio and leaves the local optical tolerance unchanged.
+
+Eighteen SolTrace cases cross-check propagation of the prescribed
+optical distributions, including the negative-response example, inverse
+boundary and larger-error state. The coefficient/exponent scenarios
+provide sensitivity comparisons, not structural calibration. Actual
+collector compliance and annual performance remain outside the evidence
+established by this analysis.
+
+\section*{Nomenclature}
+\small
+\begin{longtable}{@{}p{0.17\linewidth}p{0.57\linewidth}p{0.19\linewidth}@{}}
+\toprule Symbol & Definition & Unit \\\midrule\endhead
+\multicolumn{3}{l}{\textit{Geometry and controlled conditions}}\\
+$W,D,R,f,x$ & Aperture width, receiver diameter/radius, focal length, aperture coordinate & m\\
+$s$ (Section 2.1) & Mirror-to-focus distance & m\\
+$\varphi,\varphi_r$ & Mirror angular coordinate and rim angle & rad\\
+$C$ & Geometric concentration ratio & --\\
+$z,H$ & Elevation and high-elevation reference & m\\
+$T,p,\rho,v,q$ & Temperature, pressure, air density, wind speed, dynamic pressure & K; Pa; kg\,m$^{-3}$; m\,s$^{-1}$; Pa\\
+$R_a$ & Specific gas constant for air & J\,kg$^{-1}$\,K$^{-1}$\\
+\multicolumn{3}{l}{\textit{Optical-error quantities}}\\
+$\gamma,\gamma_0,\gamma_H$ & Geometric intercept and its two elevation values & --\\
+$\Delta\gamma,\gamma_*$ & Signed intercept change and illustrative target & --\\
+$\Delta\theta,\mu$ & Acceptance half-angle and coherent ray-angle bias & rad\\
+$s_g,s_0,s_w,s_H$ & Static, sea-reference, local and high-elevation mirror-slope SD & rad\\
+$s$ (Sections 2.3--2.4) & Variable wind-slope SD, distinct from the focus distance & rad\\
+$\sigma_{\rm sun},\sigma_{\rm spec},\sigma_{\rm track}$ & Sun, specularity and tracking ray-angle SD & rad\\
+$\sigma_{\rm slope}$ & Total mirror-normal slope SD & rad\\
+$\sigma_{\rm tot},\sigma(s,r)$ & Total ray-angle SD, including the correlated case & rad\\
+$\sigma_o,\sigma_b$ & Non-slope and baseline random ray-angle SD & rad\\
+$\sigma_{\rm req},s_{\rm allow}$ & Required total ray width and allowable local wind-slope SD & rad\\
+$G(\sigma)$ & Intercept mapping at fixed geometry & --\\
+\multicolumn{3}{l}{\textit{Structural-response quantities}}\\
+$K,\Delta d$ & Stiffness operator and generalized displacement & coordinate dependent\\
+$f_0$ & Generalized load vector per unit pressure & generalized load/Pa\\
+$B$ & Displacement-to-mirror-slope mapping operator & rad/generalized displacement\\
+$h$ & Unit-pressure slope-response field & rad\,Pa$^{-1}$\\
+$J,J_{\max},c_w$ & Effective compliance, its allowable limit, and reference scenario coefficient & rad\,Pa$^{-1}$\\
+$a$ & Prescribed aperture-response exponent & --\\
+$\langle\cdot\rangle$ & Normalized aperture-weighted average & operand unit\\
+\multicolumn{3}{l}{\textit{Dimensionless parameters and functions}}\\
+$\beta$ & Pressure/density ratio between elevations & --\\
+$r,r_c$ & Prescribed slope correlation and zero-change boundary & --\\
+$t,\xi,u,\kappa$ & Rim tangent, aperture coordinate, wind slope and acceptance after normalization & --\\
+$F(\kappa,u)$ & Dimensionless quadrature intercept mapping & --\\
+$B(\beta),a_*$ & Gaussian gain bound and its optimizing argument; distinct from operator $B$ and exponent $a$ & --\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used ChatGPT (OpenAI) and Claude
+(Anthropic) to assist with programming and computation, language editing of the manuscript, and organising and producing figures. No AI tool was used to generate the
+underlying simulation data or model, or to draw the scientific conclusions, which
+are the authors' own. After using these tools, the authors reviewed and edited the
+content as needed and take full responsibility for the content of the published
+article.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Zhaohui Han:} Conceptualization, Methodology, Formal analysis,
+Visualization, Writing -- original draft. \textbf{Zengli Dai:} Supervision,
+Resources, Funding acquisition, Writing -- review \& editing. \textbf{Renwei
+Pan:} Methodology, Supervision, Project administration. \textbf{Yu Xie:}
+Investigation, Software, Writing -- review \& editing. \textbf{Chao Zhu:}
+Validation, Data curation, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors are employed by SEPCOIII Electric Power Construction Co., Ltd. This
+research was funded by POWERCHINA GROUP (grant DJ-ZDXM-2025-19), the parent
+company of SEPCOIII. The authors declare no other financial interests or personal
+relationships that could have appeared to influence the work.
+
+\section*{Funding}
+This research was funded by POWERCHINA GROUP, grant DJ-ZDXM-2025-19.
+
+\section*{Data availability}
+The project repository is available at
+\url{https://github.com/han348661657/msptc}. This R1 snapshot is tag
+\texttt{paper-b-r1-20260917}. All archived versions are identified by
+\url{https://doi.org/10.5281/zenodo.20896806}; version 1.0.0 is
+\url{https://doi.org/10.5281/zenodo.20896807}. The tag contains the
+analytical inputs and code, all 18 SolTrace case records, seeds and
+sampling diagnostics, runtime identifiers, acceptance checks, and
+instructions for regenerating the principal figures and tables.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

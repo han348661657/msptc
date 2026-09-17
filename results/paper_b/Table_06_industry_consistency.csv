@@ -1,0 +1,3 @@
+collector,aperture_m,receiver_diameter_mm,reported_intercept,source_type,sample_size,uncertainty,test_wind_state,use_in_this_study
+CGN 8.6 m,8.6,NR,NR,non-peer-reviewed corporate news,NR,NR,NR,deployment only; accessible source has no intercept or receiver diameter
+Longteng RT86,8.6,UV,UV,non-peer-reviewed industry presentation,UV,UV,UV,deployment only; original detailed record unavailable for verification

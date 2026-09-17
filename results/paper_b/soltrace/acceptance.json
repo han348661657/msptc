@@ -1,0 +1,19 @@
+{
+  "convergence_case": "static_860_80",
+  "gamma_500k": 0.961906,
+  "gamma_1m": 0.962059,
+  "convergence_delta": 0.00015299999999995872,
+  "max_closure_error": 1.1102230246251565e-16,
+  "max_absolute_model_delta": 0.00018265078187984507,
+  "rmse": 0.00013527580359495097,
+  "absolute_residual_increases_with_aperture": false,
+  "absolute_residual_increases_with_diameter": false,
+  "checks": {
+    "convergence": true,
+    "closure": true,
+    "max_delta": true,
+    "rmse": true,
+    "residual_trend": true
+  },
+  "passed": true
+}

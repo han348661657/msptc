@@ -1,0 +1,80 @@
+[
+  {
+    "case_id": "A_0",
+    "pair": "A",
+    "elevation_m": 0,
+    "wind_sea_rad": 0.0018623960657382836,
+    "wind_local_rad": 0.0018623960657382836,
+    "correlation": -1,
+    "total_mirror_slope_mrad": 0.637603934261716,
+    "analytical": 0.9991167367937622,
+    "aperture_m": 8.6,
+    "receiver_diameter_mm": 80,
+    "rim_deg": 80
+  },
+  {
+    "case_id": "A_2801",
+    "pair": "A",
+    "elevation_m": 2801,
+    "wind_sea_rad": 0.0018623960657382836,
+    "wind_local_rad": 0.0013215699601872807,
+    "correlation": -1,
+    "total_mirror_slope_mrad": 1.1784300398127197,
+    "analytical": 0.9967619767794227,
+    "aperture_m": 8.6,
+    "receiver_diameter_mm": 80,
+    "rim_deg": 80
+  },
+  {
+    "case_id": "B_0",
+    "pair": "B",
+    "elevation_m": 0,
+    "wind_sea_rad": 0.001087609166456156,
+    "wind_local_rad": 0.001087609166456156,
+    "correlation": 0,
+    "total_mirror_slope_mrad": 2.726333380010496,
+    "analytical": 0.9499999999999998,
+    "aperture_m": 8.6,
+    "receiver_diameter_mm": 80,
+    "rim_deg": 80
+  },
+  {
+    "case_id": "B_2801",
+    "pair": "B",
+    "elevation_m": 2801,
+    "wind_sea_rad": 0.001087609166456156,
+    "wind_local_rad": 0.0007717754720680182,
+    "correlation": 0,
+    "total_mirror_slope_mrad": 2.6164168970723707,
+    "analytical": 0.9560494420238976,
+    "aperture_m": 8.6,
+    "receiver_diameter_mm": 80,
+    "rim_deg": 80
+  },
+  {
+    "case_id": "C_0",
+    "pair": "C",
+    "elevation_m": 0,
+    "wind_sea_rad": 0.008853812738024224,
+    "wind_local_rad": 0.008853812738024224,
+    "correlation": 0,
+    "total_mirror_slope_mrad": 9.200000000000001,
+    "analytical": 0.510894406173519,
+    "aperture_m": 8.6,
+    "receiver_diameter_mm": 80,
+    "rim_deg": 80
+  },
+  {
+    "case_id": "C_2801",
+    "pair": "C",
+    "elevation_m": 2801,
+    "wind_sea_rad": 0.008853812738024224,
+    "wind_local_rad": 0.006282730705328179,
+    "correlation": 0,
+    "total_mirror_slope_mrad": 6.761856632292163,
+    "analytical": 0.6453223234695782,
+    "aperture_m": 8.6,
+    "receiver_diameter_mm": 80,
+    "rim_deg": 80
+  }
+]

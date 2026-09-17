@@ -1,0 +1,372 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,tabularx,txfonts,hyperref,microtype}
+\hypersetup{hidelinks}
+\graphicspath{{figures/}}
+\title{Supplementary derivations, numerical register and prescribed scenarios}
+\author{SEJ-D-26-03033 --- R1 guidance revision}
+\date{16 September 2026}
+\begin{document}\maketitle
+\section{Proofs and domain of validity}
+\subsection{Linear pressure-to-slope interface}
+Let a nonsingular tangent stiffness operator $K(W)$ be defined after imposing
+the support boundary conditions. A fixed normalized load vector $f_0(W)$
+gives $\Delta d=qK^{-1}f_0$ under linear, quasi-static response. The transverse
+mirror-normal slope is $\delta_w=B\Delta d=qh$, where $h=BK^{-1}f_0$.
+Using fixed normalized aperture weights, its centered standard deviation is
+\[
+s_w^2=\langle(\delta_w-\langle\delta_w\rangle)^2\rangle
+=q^2\langle(h-\langle h\rangle)^2\rangle=q^2J(W)^2.
+\]
+Since dynamic pressure is nonnegative, $s_w=qJ(W)$. $J$ has units rad/Pa;
+the mean $q\langle h\rangle$ is a separate coherent bias. No value for $K$,
+$B$, or $f_0$ is assigned. The relation fails as a fixed proportionality if
+stiffness, support state, normalized loading or dynamic response changes with
+pressure. It does not imply that a deterministic slope field is Gaussian.
+Gaussian marginal statistics are an additional optical assumption.
+
+\subsection{Coordinate transformation and nondimensionalization}
+For $y=x^2/(4f)$, $x=2f\tan(\varphi/2)$, the focus distance is
+$s=f+x^2/(4f)=f\sec^2(\varphi/2)$ and
+$dx=f\sec^2(\varphi/2)d\varphi$. The Jacobian is $f$, not $f/2$.
+For a centered cylinder the exact angular half-acceptance is $\arcsin(R/s)$;
+the implemented small-angle approximation is $R/s$. At normal incidence,
+uniform aperture irradiance weights $dx$, not equal rim-angle increments.
+With spatially homogeneous transverse Gaussian ray width $\sigma$,
+\[
+G(\sigma)=\frac{2}{W}\int_0^{W/2}\operatorname{erf}
+\left(\frac{R}{\sqrt2\sigma[f+x^2/(4f)]}\right)dx.
+\]
+The substitution above gives the normalized rim-angle integral in the main
+text. Then $\xi=2x/W$ and $t=W/(4f)=\tan(\varphi_r/2)$ give
+\[
+G(\sigma)=\int_0^1\operatorname{erf}
+\left(\frac{R}{\sqrt2 f\sigma(1+t^2\xi^2)}\right)d\xi.
+\]
+For quadrature, $\sigma=\sigma_b\sqrt{1+u^2}$ with
+$u=2s_0/\sigma_b$, yielding the stated dimensionless $F(\kappa,u)$.
+The factor two acts on mirror slope, not specularity or the ray-angle sun
+width. Independent 160-point aperture and adaptive integrals agree to
+$3.34\times10^{-16}$ in the checked set; a separate regression compares
+the legacy 400-interval rim integral within $10^{-6}$. Numerical agreement
+is recorded separately from the exact coordinate identity.
+
+\subsection{Strict sign condition and limiting cases}
+For positive local acceptance $A$, differentiation gives
+\[
+\frac{d}{d\sigma}\operatorname{erf}\left(\frac{A}{\sqrt2\sigma}\right)
+=-\sqrt{\frac2\pi}\frac{A}{\sigma^2}
+\exp\left(-\frac{A^2}{2\sigma^2}\right)<0.
+\]
+Positive aperture averaging preserves strict decrease. Under the specified
+joint Gaussian model, subtraction of ray variances gives
+\[
+\sigma_0^2-\sigma_H^2
+=4(1-\beta)s_0\left[(1+\beta)s_0+2rs_g\right].
+\]
+For $s_0>0$ and $0<\beta<1$, the prefactor is positive; hence the sign
+of the bracket is exactly the sign of $G(\sigma_H)-G(\sigma_0)$.
+At zero wind or $\beta=1$, both states coincide for every admissible $r$.
+For $s_g=0$, the change is positive at nonzero wind, with no need to divide
+by $s_g$ to define a critical correlation. At $r=-1$ the mirror width is
+$|s_g-s_w|$; at $r=1$ it is $s_g+s_w$. These include degenerate joint
+Gaussian limits. Nonzero other-error variance keeps the ray width positive.
+At $r_c$ the two total variances and intercepts coincide.
+
+At the prescribed central amplitude, $r_c=-0.6367932052$. The negative
+example has $(\gamma_0,\gamma_H)=(0.9991167368,0.9967619768)$ and change
+$-0.0023547600$. This is cancellation in an assumed distribution, not a
+claim about actual collector alignment. The sign proof needs the same
+correlation and Gaussian family in both states; arbitrary spatial fields
+with equal RMS do not necessarily have these intercepts.
+
+\subsection{Nonnegative-correlation bound}
+Let $c=\sigma_o^2+4s_g^2\ge0$. For $r\ge0$,
+\[
+\sigma_H^2-\beta^2\sigma_0^2
+=(1-\beta^2)c+8rs_gs_0\beta(1-\beta)\ge0,
+\]
+and $\sigma_H\le\sigma_0$. Therefore $h=\sigma_H/\sigma_0\in[\beta,1]$.
+At each aperture point, set $a=A/(\sqrt2\sigma_H)>0$. The local gain is
+$\operatorname{erf}(a)-\operatorname{erf}(ha)$, which is at most
+$g(a)=\operatorname{erf}(a)-\operatorname{erf}(\beta a)$.
+Since $g(0)=g(\infty)=0$, its unique positive maximum satisfies
+\[
+g'(a)=\frac2{\sqrt\pi}(e^{-a^2}-\beta e^{-\beta^2a^2})=0,
+\quad a^2=\frac{\ln(1/\beta)}{1-\beta^2}.
+\]
+Normalized averaging preserves this upper bound. For $\beta=1$, both
+states coincide and the bound is zero. With fixed nonzero optical baseline
+and nonuniform acceptance, equality need not be attainable. The bound is
+not extended to $r<0$, where $h\ge\beta$ need not hold, or to displaced
+Gaussian bias, where the local probability is a different function.
+The formal quadrature limits of the gain are zero as $s_0\to0$ and
+$s_0\to\infty$; the latter is mathematical, not a physical large-angle
+validity claim. An interior maximum does not prove a universal aperture law.
+
+\subsection{Inverse feasibility and compliance}
+For $r=0$ and a fixed baseline $\sigma_b>0$, $G$ is continuous and strictly
+decreasing from $G(\sigma_b)$ to zero on $[\sigma_b,\infty)$. A target
+$0<\gamma_*<1$ has a unique admissible root if and only if
+$\gamma_*\le G(\sigma_b)$. Equality gives $s_{\rm allow}=0$; a larger
+target is statically infeasible and must not be clamped to a feasible zero.
+Substitution of $\sigma_{\rm req}^2=\sigma_b^2+4s_{\rm allow}^2$ yields
+the inverse formula. At positive pressure, $s_w=qJ\le s_{\rm allow}$ implies
+$J\le s_{\rm allow}/q$. At zero pressure, division is not defined and there
+is no finite compliance constraint from this wind-only budget.
+For two positive pressures with ratio $\beta$, a positive allowance gives
+$J_{\max,H}/J_{\max,0}=1/\beta$; when both limits are zero their ratio is
+undefined, though both remain zero. Thus the main ratio statement presumes
+a strictly feasible positive slope budget. Geometry and the local tolerance
+do not change when expressing that tolerance in pressure units.
+
+\subsection{Aperture dependence and coherent bias}
+Under a differentiable power-law scenario at fixed receiver diameter, rim,
+baseline and $\beta$, the positive-gain elasticity obeys the chain rule
+\[
+\frac{d\ln\Delta\gamma}{d\ln W}
+=\left.\frac{\partial\ln\Delta\gamma}{\partial\ln W}\right|_{s_0}
++a\left.\frac{\partial\ln\Delta\gamma}{\partial\ln s_0}\right|_W.
+\]
+It is undefined where gain is zero or negative. A logarithmic slope above
+one, an endpoint normalized ratio above one, and convexity are distinct
+properties. Since $J(W)$ is unknown, this identity supplies no universal
+structural exponent. For a deterministic ray bias $\mu$, the accepted
+probability is
+\[
+\tfrac12\left\{\operatorname{erf}\frac{A+\mu}{\sqrt2\sigma}
++\operatorname{erf}\frac{A-\mu}{\sqrt2\sigma}\right\}.
+\]
+Its variance parameter contains random terms only. Assigning
+$\mu=2s_w$ is an illustrative coherent tilt, not covariance addition, and
+the nonnegative-correlation bound is inapplicable.
+\clearpage\section{Complete numerical register}\label{supp:register}
+Cases 1--12 retain 60 original 500,000-hit runs. Cases 13--18 add 30
+initial runs at that count. Pair C exceeded the preset sampling interval width
+and was rerun with 2,000,000 hits per seed (10 additional runs). One of these
+had an unclassified spill ray; its raw record and failed acceptance are retained.
+The ray crossed the spill-plane height outside its original 8.6 m width.
+Widening this accounting plane to 25.8 m and rerunning both C states with all
+five seeds added 10 repair runs. All ten absorber and mirror counts were
+identical before and after this repair; all final receiver/spill counts close
+exactly. No optical residual threshold was changed. The selected data contain
+30 new runs; the new-run provenance contains 50 runs plus one single-seed
+diagnostic replay. Initial, sampling-escalated and closure-repaired files must
+not be pooled as independent replicate evidence.
+
+The seed set is 26091--26095. Initial decks use an 8.6 m tally plane; repaired
+C decks use 25.8 m. The final reproduction runner uses the wider tally plane
+for all six cases. This downstream tally geometry does not change interception.
+It is not a receiver enlargement. The legacy adapter default is unchanged.
+
+\begin{longtable}{@{}r l r r r l@{}}\toprule
+No.& Identifier & $W$ (m)& $D$ (mm)&$f$ (m)&State\\\midrule\endhead
+1&static\_577\_70&5.77&70&1.710000&static\\
+2&static\_750\_70&7.50&70&2.230000&static\\
+3&static\_860\_70&8.60&70&2.560000&static\\
+4&static\_860\_80&8.60&80&2.560000&static\\
+5&static\_860\_90&8.60&90&2.560000&static\\
+6&wind\_860\_80\_sea&8.60&80&2.560000&z=0 m\\
+7&wind\_860\_80\_golmud&8.60&80&2.560000&z=2801 m\\
+8&wind\_860\_90\_sea&8.60&90&2.560000&z=0 m\\
+9&wind\_860\_90\_golmud&8.60&90&2.560000&z=2801 m\\
+10&rim\_860\_80\_75&8.60&80&2.801935&rim=75 deg\\
+11&rim\_860\_80\_80&8.60&80&2.562270&rim=80 deg\\
+12&rim\_860\_80\_85&8.60&80&2.346313&rim=85 deg\\
+13&A\_0&8.60&80&2.562270&z=0 m\\
+14&A\_2801&8.60&80&2.562270&z=2801 m\\
+15&B\_0&8.60&80&2.562270&z=0 m\\
+16&B\_2801&8.60&80&2.562270&z=2801 m\\
+17&C\_0&8.60&80&2.562270&z=0 m\\
+18&C\_2801&8.60&80&2.562270&z=2801 m\\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}r r r r r@{}}\toprule
+No.&Analytical&Monte Carlo mean&95\% CI low&95\% CI high\\\midrule\endhead
+1&0.991133&0.991208&0.991039&0.991376\\
+2&0.962749&0.962804&0.962423&0.963186\\
+3&0.934315&0.934460&0.933949&0.934970\\
+4&0.962084&0.962198&0.961758&0.962639\\
+5&0.978679&0.978857&0.978510&0.979204\\
+6&0.925599&0.925751&0.925315&0.926187\\
+7&0.944173&0.944350&0.943907&0.944793\\
+8&0.952897&0.953046&0.952593&0.953499\\
+9&0.966410&0.966526&0.966195&0.966856\\
+10&0.952558&0.952740&0.952270&0.953211\\
+11&0.962006&0.962117&0.961680&0.962554\\
+12&0.968495&0.968592&0.968189&0.968996\\
+13&0.999117&0.999126&0.999091&0.999161\\
+14&0.996762&0.996772&0.996688&0.996855\\
+15&0.950000&0.950155&0.949656&0.950654\\
+16&0.956049&0.956167&0.955665&0.956669\\
+17&0.510894&0.510901&0.510475&0.511326\\
+18&0.645322&0.645350&0.644979&0.645720\\
+\bottomrule\end{longtable}
+\subsection{Targeted case inputs and paired uncertainty}
+All six cases use 2.8 mrad Gaussian sun width, 1 mrad tracking width, 1 mrad
+specularity width and 2.5 mrad static mirror slope. The total mirror width
+below already includes static/wind covariance. No additional wind width is
+then supplied to PySolTrace.
+\begin{center}\begin{tabular}{@{}l r r r r@{}}\toprule
+Case&$s_0$ (mrad)&Local $s_w$ (mrad)&$r$&Total mirror (mrad)\\\midrule
+A\_0&1.862396&1.862396&-1&0.637604\\
+A\_2801&1.862396&1.321570&-1&1.178430\\
+B\_0&1.087609&1.087609&0&2.726333\\
+B\_2801&1.087609&0.771775&0&2.616417\\
+C\_0&8.853813&8.853813&0&9.200000\\
+C\_2801&8.853813&6.282731&0&6.761857\\
+\bottomrule\end{tabular}\end{center}
+Let $d_i=\gamma_{H,i}-\gamma_{0,i}$. The paired interval is
+$\bar d\pm 2.776445\,s_d/\sqrt5$, not the interval obtained by treating the
+two state means as independent. Case-mean intervals use the analogous
+five-replicate standard deviation. These approximate Student intervals
+quantify sampling only; they do not include model discrepancy or structural
+uncertainty. The initial C half-width triggered the predetermined escalation.
+\begin{center}\begin{tabular}{@{}l r r r r@{}}\toprule
+Pair&Analytical gain&MC gain&CI half-width&Analytical relative (\%)\\\midrule
+A&-0.002355&-0.002355&0.000078&-0.2357\\
+B&0.006049&0.006012&0.000100&0.6368\\
+C&0.134428&0.134449&0.000231&26.3123\\
+\bottomrule\end{tabular}\end{center}
+Final acceptance: {"max\_residual": true, "rmse": true, "paired\_residual": true, "mean\_ci": true, "paired\_ci": true, "count\_conservation": true, "negative\_gain": true}.
+
+\subsection{Numerical checks and runtime provenance}
+The new maximum residual is $1.5480\times10^{-4}$, RMSE
+$8.0414\times10^{-5}$, and maximum paired-gain residual
+$3.7042\times10^{-5}$. Limits remain 0.002, 0.001 and 0.002, respectively;
+case and paired CI half-width limits remain 0.001. The legacy maximum residual
+is $1.8265\times10^{-4}$ and RMSE $1.3528\times10^{-4}$.
+All 12 legacy mean residuals are positive; agreement is not proof of absence
+of systematic bias. The old selected one-million-hit repeat changed intercept
+by $1.53\times10^{-4}$ for one seed/case only.
+
+The new ray runtime is the existing Henry PySolTrace/coretrace installation;
+no installation or upgrade was performed. The two SHA-256 values agree with
+the legacy runtime. Full hashes are retained in machine-readable metadata:
+\begin{quote}\ttfamily\small
+PySolTrace: 406694c7716ffa084f1e4c66a7d5ed6978\\
+ed34768b30f77b5b869511ab43b025\\
+coretrace: 735a98536db3a83cd9e9b6731a3e8a842\\
+0cc8060a95dde1834666fe2b1f49096
+\end{quote}
+Each hash above is the concatenation of its two lines. Run times and exact
+counts are in the raw CSV records; the input decks retain the optical and
+tally geometry. The closure diagnostic and rejected acceptance are retained
+so the final status does not conceal the failed intermediate check.
+\clearpage\section{Prescribed illustrative scenarios}
+The old $c_w/a$ interface and numerical outputs are unchanged. At sea-level
+10 m/s and 20 degrees C, $q_0=60.205916$ Pa. The old selected
+$c_w=1.0,1.7,2.5\times10^{-5}$ rad/Pa imply 0.6021--1.5051 mrad at
+the 5.77 m reference width, without independent evidence that a real
+collector occupies that interval. The exponent values 1, 1.5 and 2 are
+assumptions about compliance scaling. Structural mass, torsional stiffness,
+support spacing, drive state and panel construction can all change $J(W)$;
+the present work specifies none of them numerically.
+
+The full $3^5=243$ factor combinations cross wind speeds 5/10/15 m/s,
+three coefficients, three exponents, 70/80/90 mm receivers and 2/2.5/3 mrad
+static slopes at 8.6 m. Each combination is evaluated under quadrature,
+full positive correlation and coherent bias, at both elevations. The
+quadrature absolute-gain range is 0.00011--0.1381; it is a selected-scenario
+range, not a confidence interval. The old main-effect ranking averages over
+81 equally weighted combinations per factor level. It neither apportions
+interactions nor establishes a field probability distribution.
+
+The independent exponent comparison below holds $c_w=1.7\times10^{-5}$,
+wind 10 m/s, static slope 2.5 mrad and rim 80 degrees fixed. Relative values
+are $100\Delta\gamma/\gamma_0$; a small denominator can produce a large
+percentage. No annual-yield interpretation is assigned.
+
+For rim-angle sensitivity at 8.6 m/80 mm, 75/80/85 degrees give focal
+lengths 2.802/2.562/2.346 m and static intercepts 0.9526/0.9620/0.9685.
+The main maps use the exact fixed 80-degree relation; the old static/wind
+benchmarks retain tabulated focal lengths 1.71/2.23/2.56 m. These geometries
+are registered separately and are not interchanged.
+\begin{longtable}{@{}l r r r r r@{}}\toprule
+Combination&$D$ (mm)&$a$&$\gamma_0$&$\Delta\gamma$&Relative (\%)\\\midrule\endhead
+quadrature&70&1.0&0.901015&0.016483&1.829\\
+quadrature&80&1.0&0.937856&0.012260&1.307\\
+quadrature&90&1.0&0.961901&0.008677&0.902\\
+quadrature&70&1.5&0.884940&0.024344&2.751\\
+quadrature&80&1.5&0.925465&0.018601&2.010\\
+quadrature&90&1.5&0.952804&0.013536&1.421\\
+quadrature&70&2.0&0.861668&0.035434&4.112\\
+quadrature&80&2.0&0.906857&0.028020&3.090\\
+quadrature&90&2.0&0.938614&0.021129&2.251\\
+linear\_correlated&70&1.0&0.802074&0.041029&5.115\\
+linear\_correlated&80&1.0&0.856204&0.035303&4.123\\
+linear\_correlated&90&1.0&0.897416&0.029077&3.240\\
+linear\_correlated&70&1.5&0.771117&0.049867&6.467\\
+linear\_correlated&80&1.5&0.828473&0.044222&5.338\\
+linear\_correlated&90&1.5&0.873578&0.037614&4.306\\
+linear\_correlated&70&2.0&0.734370&0.059574&8.112\\
+linear\_correlated&80&2.0&0.794502&0.054504&6.860\\
+linear\_correlated&90&2.0&0.843369&0.047938&5.684\\
+systematic\_bias&70&1.0&0.901069&0.016494&1.830\\
+systematic\_bias&80&1.0&0.938600&0.011752&1.252\\
+systematic\_bias&90&1.0&0.962910&0.007960&0.827\\
+systematic\_bias&70&1.5&0.884706&0.024662&2.788\\
+systematic\_bias&80&1.5&0.926757&0.017780&1.918\\
+systematic\_bias&90&1.5&0.954763&0.012183&1.276\\
+systematic\_bias&70&2.0&0.860244&0.036872&4.286\\
+systematic\_bias&80&2.0&0.908723&0.027033&2.975\\
+systematic\_bias&90&2.0&0.942132&0.018833&1.999\\
+\bottomrule\end{longtable}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{Figure_S1_altitude_wind_synergy.pdf}
+\caption{Prescribed coefficient/exponent scenarios. The shaded band spans nine
+prescribed $c_w/a$ combinations; it is not an uncertainty interval for a
+physical structure. Columns give receiver diameter and rows absolute/relative
+intercept change. These are supplementary illustrations only.}\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=.95\linewidth]{Figure_S2_joint_sensitivity_tornado.pdf}
+\caption{Ranges of factor-level mean effects for the 243 quadrature
+combinations. Equal weights are scenario bookkeeping, not occurrence
+probabilities or variance-based sensitivity indices.}\end{figure}
+\subsection{Industrial evidence register}
+The following source-level record distinguishes information absent from accessible
+text (NR) from details whose original source could not be verified (UV).
+Neither status is replaced by an inferred model value.
+\begin{longtable}{@{}p{.30\linewidth}p{.30\linewidth}p{.30\linewidth}@{}}\toprule
+Item & CGN corporate release & RT86 industry material\\\midrule\endhead
+Source type & Non-peer-reviewed corporate news & Non-peer-reviewed industry material\\
+Aperture & 8.6 m reported & 8.6 m deployment context\\
+Receiver diameter & NR & UV\\
+Intercept measurement & NR & UV\\
+Optical-error statistics & NR & UV\\
+Measurement method & NR & UV\\
+Intercept-test conditions & NR & UV\\
+Sample size / uncertainty & NR / NR & UV / UV\\
+Operating capability & 290--550 $^\circ$C fluid temperature & UV\\
+Role & Deployment context only & Deployment context only\\
+\bottomrule\end{longtable}
+
+\subsection{Representative wind-speed and rim-angle results}
+For $W=8.6$ m, $D=80$ mm, $s_g=2.5$ mrad,
+$c_w=1.7\times10^{-5}$ rad/Pa, $a=1.5$ and an $80^\circ$ rim,
+the archived quadrature table gives:
+\begin{center}\begin{tabular}{@{}r r r r r@{}}\toprule
+$v$ (m/s)&$\gamma_0$&$\gamma_H$&$\Delta\gamma$&Relative (\%)\\\midrule
+5&0.959862&0.960930&0.001068&0.111\\
+10&0.925465&0.944066&0.018601&2.010\\
+15&0.785834&0.867615&0.081781&10.407\\
+\bottomrule\end{tabular}\end{center}
+The 75/80/85-degree static cases at 8.6 m/80 mm give
+0.9525577492, 0.9620058528 and 0.9684952126 with the focal length
+recalculated. These deterministic comparisons do not carry site-frequency
+or structural-calibration interpretations.
+
+\clearpage\section{Reproducibility and research artifacts}
+The research artifacts comprise manuscript sources and figures, analytical
+and plotting code, configurations and inputs, original SolTrace case records,
+seeds, sampling diagnostics and runtime identifiers. The three accompanying
+packages are PaperB-R1-manuscript.zip, PaperB-R1-source.zip and
+PaperB-R1-data.zip. The source-package README describes their common directory
+layout, dependencies and reproduction commands. File manifests and SHA-256
+checksums identify the supplied artifacts. The recorded ray-trace outputs
+support figure reconstruction without a new ray-trace run.
+
+The project repository is \url{https://github.com/han348661657/msptc}.
+This snapshot is tag \texttt{paper-b-r1-20260917}. The concept DOI
+\url{https://doi.org/10.5281/zenodo.20896806} identifies all archived
+versions; version 1.0.0 is \url{https://doi.org/10.5281/zenodo.20896807}.
+\end{document}

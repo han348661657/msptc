@@ -1,0 +1,27 @@
+{
+  "files": {
+    "PaperB-CITATION.cff": "3621ffd6bf97fd23839f175f453e6fc5e85f4733a2c1764493f43933299e4e06",
+    "manuscript/Supplementary-theory.pdf": "0fc5a334c69985dc9ccdf4171c35090bb3057064494609f7f344f5093648817b",
+    "manuscript/Supplementary-theory.tex": "5ea34878e3c0b11df198910950cfcebb538dbc731338e94ee7b99610c518cd39",
+    "manuscript/figures/Figure_1_geometry_schematic.pdf": "65fda1a7a36bcd6db6bd1e4feaf1d92096e77947279dc75dc011a14d15bf06c7",
+    "manuscript/figures/Figure_1_geometry_schematic.png": "85a33e211c6dfc3e0b134df593459646e373808aa09fadfef05d482c8d1ef418",
+    "manuscript/figures/Figure_2_static.pdf": "a19bb9ed06e13a55e73e200bc5a09a4165764eb58964ae49fe9d1cb16eef23f8",
+    "manuscript/figures/Figure_2_static.png": "3dc7aa706136f33930a4cd1cc3d31ed236451ba050ad6935a0c2d1a13bccabfd",
+    "manuscript/figures/Figure_3_validation.pdf": "87b1b6fac913ca817d3afb97b21c4603583869180c535ed784a022571821c591",
+    "manuscript/figures/Figure_3_validation.png": "2600b042b7178eaa14a291161f2f2eceeb03c4e051c97d533d15c5af36a1abbf",
+    "manuscript/figures/Figure_4_response_correlation.pdf": "4e524915ba724afab4078d4bdaea1f6a69ee9dca6e012928ca3943a1643cf0b5",
+    "manuscript/figures/Figure_4_response_correlation.png": "ac5fda5f20a88781a4175acd2154b16b3f10b1aa43421308953c34d15fe39e44",
+    "manuscript/figures/Figure_5_inverse.pdf": "043eb4c58a5e26cae9909c891250c14be83a013d7b9ff6fc049c0872001b37a2",
+    "manuscript/figures/Figure_5_inverse.png": "96d52f4659c448451849f39bc86179695e11d6130a863d85abf089fdad7a6ee4",
+    "manuscript/figures/Figure_S1_altitude_wind_synergy.pdf": "b6dabb680e4498ea3bffc3f68db6d53eb41314d80f7a98fcab638b4cd60dd75f",
+    "manuscript/figures/Figure_S1_altitude_wind_synergy.png": "84657ca55dc1d4733717bc8d49fa0ee0a79266c859021d7d4d01d03408db61a7",
+    "manuscript/figures/Figure_S2_joint_sensitivity_tornado.pdf": "2eabf7210d78470c85a293fd23e48851d5aeefd76c148495a2ad7222bd6baa23",
+    "manuscript/figures/Figure_S2_joint_sensitivity_tornado.png": "dbdd78c3734a582b3832548a6deee1f014044f438eced8eafb6158b490037ee1",
+    "manuscript/manuscript-clean.pdf": "062c41b2cdd309bb8006061d2479c324337000776ef01397355783184367c486",
+    "manuscript/manuscript-clean.tex": "59d89e6078aafcdf683616457a4927d612742edfb29ff7a03780c923e1045ed0",
+    "manuscript/manuscript.tex": "97559745c7081b0bc36b17f46f9b9473d9efb6ad6300a47087d17b0af48aac54",
+    "manuscript/references.bib": "2421f2c1356d6b95f0f25abd6c746d605415c4d9bf467ebc93831d345c9f0526",
+    "release-metadata.json": "a427d9a0003622addd8bfc9064ba7fdb736085733e478e064642f04a26cc1037"
+  },
+  "count": 22
+}

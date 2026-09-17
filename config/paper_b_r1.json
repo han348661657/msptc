@@ -1,0 +1,53 @@
+{
+  "base_config": "config/default.json",
+  "soltrace": {
+    "num_ray_hits": 500000,
+    "convergence_ray_hits": 1000000,
+    "seeds": [26091, 26092, 26093, 26094, 26095],
+    "nthread": 1,
+    "max_convergence_delta": 0.0002,
+    "max_closure_error": 0.0001,
+    "max_absolute_model_delta": 0.002,
+    "max_rmse": 0.001
+  },
+  "analysis": {
+    "aperture_grid": {"min_m": 5.77, "max_m": 8.60, "count": 30,
+                      "include_m": [5.77, 7.50, 8.60]},
+    "receiver_diameters_mm": [70, 80, 90],
+    "elevations_m": [0, 2801],
+    "wind_speeds_ms": [5, 10, 15],
+    "c_w_rad_pa": [0.000010, 0.000017, 0.000025],
+    "aperture_exponents": [1.0, 1.5, 2.0],
+    "sigma_slope_grav_mrad": [2.0, 2.5, 3.0],
+    "rim_angles_deg": [75, 80, 85],
+    "central": {"wind_speed_ms": 10, "c_w_rad_pa": 0.000017,
+                "aperture_exponent": 1.5, "sigma_slope_grav_mrad": 2.5,
+                "temperature_C": 20.0}
+  },
+  "validation_cases": [
+    {"id": "static_577_70", "group": "static", "aperture_m": 5.77,
+     "focal_m": 1.71, "receiver_diameter_mm": 70},
+    {"id": "static_750_70", "group": "static", "aperture_m": 7.50,
+     "focal_m": 2.23, "receiver_diameter_mm": 70},
+    {"id": "static_860_70", "group": "static", "aperture_m": 8.60,
+     "focal_m": 2.56, "receiver_diameter_mm": 70},
+    {"id": "static_860_80", "group": "static", "aperture_m": 8.60,
+     "focal_m": 2.56, "receiver_diameter_mm": 80},
+    {"id": "static_860_90", "group": "static", "aperture_m": 8.60,
+     "focal_m": 2.56, "receiver_diameter_mm": 90},
+    {"id": "wind_860_80_sea", "group": "wind", "aperture_m": 8.60,
+     "focal_m": 2.56, "receiver_diameter_mm": 80, "elevation_m": 0},
+    {"id": "wind_860_80_golmud", "group": "wind", "aperture_m": 8.60,
+     "focal_m": 2.56, "receiver_diameter_mm": 80, "elevation_m": 2801},
+    {"id": "wind_860_90_sea", "group": "wind", "aperture_m": 8.60,
+     "focal_m": 2.56, "receiver_diameter_mm": 90, "elevation_m": 0},
+    {"id": "wind_860_90_golmud", "group": "wind", "aperture_m": 8.60,
+     "focal_m": 2.56, "receiver_diameter_mm": 90, "elevation_m": 2801},
+    {"id": "rim_860_80_75", "group": "rim", "aperture_m": 8.60,
+     "focal_m": 2.56, "receiver_diameter_mm": 80, "rim_angle_deg": 75},
+    {"id": "rim_860_80_80", "group": "rim", "aperture_m": 8.60,
+     "focal_m": 2.56, "receiver_diameter_mm": 80, "rim_angle_deg": 80},
+    {"id": "rim_860_80_85", "group": "rim", "aperture_m": 8.60,
+     "focal_m": 2.56, "receiver_diameter_mm": 80, "rim_angle_deg": 85}
+  ]
+}

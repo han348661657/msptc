@@ -1,0 +1,4 @@
+The MIT license at the repository root applies only to source code.
+
+No software license is assigned to the data files in this directory.
+Reuse follows the journal and archive terms selected by the authors.

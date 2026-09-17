@@ -1,0 +1,45 @@
+{
+  "units": "rad, m, Pa internally; CSV slope mrad explicit",
+  "W": {
+    "min": 5.77,
+    "max": 8.6,
+    "uniform_count": 61,
+    "extra": [
+      7.5
+    ]
+  },
+  "D_mm": [
+    70,
+    80,
+    90
+  ],
+  "static_mrad": [
+    2,
+    2.5,
+    3
+  ],
+  "sea_wind_mrad": {
+    "min": 0,
+    "max": 8,
+    "count": 401
+  },
+  "correlation": {
+    "min": -1,
+    "max": 1,
+    "count": 81,
+    "apertures": [
+      5.77,
+      7.5,
+      8.6
+    ],
+    "D_mm": 80,
+    "static_mrad": 2.5
+  },
+  "targets": [
+    0.9,
+    0.95,
+    0.98
+  ],
+  "rim_deg": 80,
+  "scope": "Illustrative prescribed Gaussian scenarios, not measured parameters or standards"
+}

@@ -1,0 +1,35 @@
+{
+  "checks": {
+    "max_residual": true,
+    "rmse": true,
+    "paired_residual": true,
+    "mean_ci": true,
+    "paired_ci": true,
+    "count_conservation": true,
+    "negative_gain": true
+  },
+  "passed": true,
+  "escalated_pairs": [
+    "C"
+  ],
+  "initial_runs": 30,
+  "selected_runs": 30,
+  "max_residual": 0.0001548000000001215,
+  "rmse": 8.041386433442108e-05,
+  "max_paired_residual": 3.704202389778234e-05,
+  "thresholds": {
+    "max_residual": 0.002,
+    "rmse": 0.001,
+    "paired_residual": 0.002,
+    "ci_halfwidth": 0.001
+  },
+  "scope": "Equivalent Gaussian propagation only; no real spatial structural field validated",
+  "additional_closure_repair_runs": 10,
+  "closure_repair": {
+    "diagnosis": "C_0 seed 26093: one spill ray crossed z=0.1 beyond original 8.6 m-wide tally plane",
+    "repair": "25.8 m spill tally plane; reran both C states, 5 seeds each at 2 million hits",
+    "absorber_counts_identical_for_all_10_reruns": true,
+    "thresholds_unchanged": true,
+    "initial_failed_acceptance_retained": true
+  }
+}

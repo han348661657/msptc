@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-09-01T03:16:39.397303+00:00",
+  "platform": "Linux-6.8.0-136-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.2",
+    "matplotlib": "3.10.9"
+  },
+  "pysoltrace_path": "/home/henry/project/HeliostatFlux/third_party/SolTrace/app/deploy/api/pysoltrace.py",
+  "pysoltrace_sha256": "406694c7716ffa084f1e4c66a7d5ed6978ed34768b30f77b5b869511ab43b025",
+  "coretrace_path": "/home/henry/project/HeliostatFlux/third_party/SolTrace/app/deploy/api/coretrace_api.so",
+  "coretrace_sha256": "735a98536db3a83cd9e9b6731a3e8a8420cc8060a95dde1834666fe2b1f49096"
+}

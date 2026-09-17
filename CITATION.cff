@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software snapshot, please cite it using these metadata."
+title: "msptc: Paper B R1 reproducibility snapshot"
+abstract: >-
+  Reproducibility snapshot of the msptc optical analysis used in Paper B R1
+  (SEJ-D-26-03033): prescribed wind-slope error-cone intercept factor for
+  large-aperture parabolic troughs. Includes source, analytical tables,
+  SolTrace records and manuscript sources. Tag paper-b-r1-20260917.
+type: software
+authors:
+  - family-names: Han
+    given-names: Zhaohui
+    email: hzh1211@gmail.com
+  - family-names: Dai
+    given-names: Zengli
+  - family-names: Pan
+    given-names: Renwei
+  - family-names: Xie
+    given-names: Yu
+  - family-names: Zhu
+    given-names: Chao
+license: MIT
+repository-code: "https://github.com/han348661657/msptc"
+doi: "10.5281/zenodo.20896806"
+version: "paper-b-r1-20260917"
+date-released: "2026-09-17"
+keywords:
+  - concentrating solar power
+  - parabolic trough collector
+  - intercept factor
+  - wind loading

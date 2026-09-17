@@ -1,0 +1,26 @@
+parameter,symbol,unit,value_or_range,source,evidence_strength
+Aperture width,W,m,5.77--8.60,analysis matrix,defined
+Receiver outer diameter,D,mm,"70, 80, 90",analysis matrix,defined
+Rim angle,phi_r,deg,"75, 80, 85",analysis matrix,defined
+Solar-shape RMS,sigma_sun,mrad,2.8,Gaussian approximation; Bendt method,assumed approximation
+Static slope RMS,sigma_grav,mrad,"2.0, 2.5, 3.0",adopted static scenario; no isolated gravity measurement,assumed
+Specularity RMS,sigma_spec,mrad,1.0,model assumption,assumed
+Random tracking RMS,sigma_track,mrad,1.0,model assumption,assumed
+Wind speed,v,m/s,"5, 10, 15",controlled scenarios,defined
+Elevation,z,m,"0, 2801",controlled scenarios,defined
+Wind-to-slope coefficient,c_w,rad/Pa,"1.0, 1.7, 2.5e-5",scenario parameter; not measured,assumed
+Aperture exponent,a,-,"1.0, 1.5, 2.0",scenario parameter; not measured,assumed
+Reference aperture,W_ref,m,5.77,normalization width,defined
+Common temperature,T,K,293.15,fixed 20 C; not atmospheric lapse temperature,defined
+Specific gas constant,R_a,J/(kg K),287.05,dry-air ideal gas approximation,model constant
+Pressure relation,p(z),Pa,101325*(1-2.25577e-5*z)^5.25588,tropospheric standard-atmosphere approximation,model relation
+Density sea/high,rho,kg/m3,1.2041183164; 0.8544512227,calculated at 293.15 K,calculated
+Quadrature intervals,n,-,400,trapezoidal rule; 401 nodes,numerical
+Aperture grid,W_grid,m,30 equally spaced inclusive endpoints plus 7.5; 31 unique,analysis configuration,numerical
+Mirror/receiver/spill lengths,L,m,150/152/152,SolTrace geometry,numerical validation
+Benchmark focal lengths,f,m,1.71/2.23/2.56; rim cases recalculated,validation case configuration,numerical validation
+Ray hits and convergence hits,N,-,500000; 1000000,effective mirror hits,numerical validation
+Seeds,seed,-,"26091,26092,26093,26094,26095",five replicates; one thread,reproducibility
+Acceptance tolerances,convergence/closure/max residual/RMSE,-,0.0002/0.0001/0.002/0.001,configured tolerances; not a global error bound,numerical validation
+Mean sampling interval,CI95,-,mean +/- 2.7764451052*sample_sd/sqrt(5),approximate Student-t interval; df=4,numerical validation
+Runtime hashes,SHA256,-,soltrace/runtime-metadata.json,PySolTrace and coretrace hashes verified 2026-09-07,reproducibility

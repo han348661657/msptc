@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Paper B R1 manuscript materials. Source code is licensed MIT separately."
+title: "Error cone intercept factor of large aperture parabolic troughs under altitude dependent wind loading"
+type: article
+version: "paper-b-r1-20260917"
+authors:
+  - family-names: Han
+    given-names: Zhaohui
+  - family-names: Dai
+    given-names: Zengli
+  - family-names: Pan
+    given-names: Renwei
+  - family-names: Xie
+    given-names: Yu
+  - family-names: Zhu
+    given-names: Chao
+repository-code: "https://github.com/han348661657/msptc"

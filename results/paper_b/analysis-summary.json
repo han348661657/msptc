@@ -1,0 +1,46 @@
+{
+  "joint_scenarios": 243,
+  "quadrature_delta_min": 0.00011253119802379086,
+  "quadrature_delta_max": 0.13810309309289737,
+  "relative_delta_percent_min": 0.011356744955177463,
+  "relative_delta_percent_max": 25.814549896963378,
+  "superlinearity_index": {
+    "70": 8.296065783308467,
+    "80": 12.874145209717376,
+    "90": 20.240526817010114
+  },
+  "soltrace_max_absolute_residual": 0.0001826507818798,
+  "soltrace_rmse": 0.00013527580359491356,
+  "main_effect_ranges": [
+    {
+      "factor": "sigma_slope_grav_mrad",
+      "low_mean": 0.034861309846562986,
+      "high_mean": 0.032140866918478284,
+      "main_effect_range": 0.002720442928084703
+    },
+    {
+      "factor": "receiver_diameter_mm",
+      "low_mean": 0.037621140637859075,
+      "high_mean": 0.029489936792710583,
+      "main_effect_range": 0.008131203845148493
+    },
+    {
+      "factor": "aperture_exponent",
+      "low_mean": 0.025329799320033288,
+      "high_mean": 0.04216583567796769,
+      "main_effect_range": 0.0168360363579344
+    },
+    {
+      "factor": "c_w_rad_pa",
+      "low_mean": 0.013616901468816849,
+      "high_mean": 0.053442864388529646,
+      "main_effect_range": 0.0398259629197128
+    },
+    {
+      "factor": "wind_speed_ms",
+      "low_mean": 0.0013217423529115898,
+      "high_mean": 0.0771017640616621,
+      "main_effect_range": 0.0757800217087505
+    }
+  ]
+}
