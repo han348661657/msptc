@@ -102,11 +102,36 @@ class TherminolVP1:
         self._check(T_C); return self._cp(T_C) * self._mu(T_C) / self._k(T_C)
 
 
-def make_htf(htf_type: str):
-    """按配置 htf.type 返回 HTF 物性对象。"""
+class LowMeltSalt(SolarSalt):
+    """低熔点多元硝酸盐情景（物性代理，冰点可注入）。
+
+    默认冰点 121.0°C = Wang2025a (Solar Energy 286:113151) 三元
+    NaNO3-KNO3-LiNO3 共晶盐（熔点 120.8°C，分解上限 565°C）。其余候选冰点见
+    literature/refs/：Wang2025a 四元含 Ca ~110°C；Bonk2022 四元 Ca,Li,Na,K//NO3
+    ~100°C（ΔT=360°C）。
+
+    诚实声明（与手稿局限段同口径）：ρ/cp/μ/k 沿用 Solar Salt 关联式作同族
+    近似——本情景只把**冰点**当自变量（防冻维持温度 = 冰点 + guard，见
+    freeze.py），不声称复现某支具体盐的全套物性；低于 Solar Salt 关联式
+    下限 238°C 的物性取值属外推。T_max_C=565（三元盐分解限），运行 T_hot
+    保持 540°C 与 Solar Salt 基线一致（全一致对比，只隔离冰点效应）。
+    """
+
+    def __init__(self, freeze_point_C: float = 121.0):
+        self.freeze_point_C = float(freeze_point_C)
+        self.T_min_C = float(freeze_point_C)   # 物性检查下限随冰点下移(外推已声明)
+        self.T_max_C = 565.0                   # Wang2025a 三元盐分解上限
+
+
+def make_htf(htf_type):
+    """按配置 htf.type 返回 HTF 物性对象；也接受已构建的物性对象（原样返回）。"""
+    if not isinstance(htf_type, str):
+        return htf_type
     t = htf_type.lower()
     if t == "solar_salt":
         return SolarSalt()
     if t == "therminol_vp1":
         return TherminolVP1()
+    if t == "low_melt_salt":
+        return LowMeltSalt()
     raise ValueError(f"未知 HTF 类型: {htf_type}")

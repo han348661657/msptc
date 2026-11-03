@@ -1,0 +1,40 @@
+{
+  "fingerprint": "d994a0dfa59e077a8a18094f9459536097cddddf38dbdb09a661129382ce41f5",
+  "case": "hot 500 C, minimum 170 C, guard 12 K, steady receiver maintenance, Solar Salt property proxy, inherited costs",
+  "best_net": {
+    "hours": 5,
+    "LCOE": 804.1630090865787
+  },
+  "best_export": {
+    "hours": 5,
+    "LCOE": 780.5038358044213
+  },
+  "oil_2h_net": 843.7022887060602,
+  "oil_2h_export": 840.123807,
+  "allowance_net": 0.04916823973834972,
+  "reproduction_check": {
+    "500_136.3_6h": {
+      "computed": 779.1620180637672,
+      "stored": 779.162018,
+      "diff": 6.376717465172987e-08
+    },
+    "500_238_6h": {
+      "computed": 889.4727129464727,
+      "stored": 889.472713,
+      "diff": -5.35272874913062e-08
+    }
+  },
+  "parity_500C": {
+    "LCOE_net_CNY_MWh": {
+      "root_C": 207.30409263481926,
+      "residual_CNY_MWh": -0.0016016481921496961,
+      "salt_hours_at_root": 6
+    },
+    "LCOE_export_CNY_MWh": {
+      "root_C": null,
+      "g90": -93.12636805713828,
+      "g240": -7.036443610825813
+    }
+  },
+  "allowance_export": 0.0763865191439217
+}

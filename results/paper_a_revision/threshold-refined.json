@@ -1,0 +1,24 @@
+{
+  "fingerprint": "d994a0dfa59e077a8a18094f9459536097cddddf38dbdb09a661129382ce41f5",
+  "threshold_C": 198.4284465601171,
+  "guard_K": 12,
+  "maintenance_threshold_C": 210.4284465601171,
+  "root_temperature_tolerance_C": 0.01,
+  "last_gap_CNY_MWh": 0.0029625511792801262,
+  "oil_best_LCOE": 845.9761529129427,
+  "bracket_C": [
+    160.0,
+    200.0
+  ],
+  "all_storage_hours_evaluated": [
+    0,
+    3,
+    6,
+    9,
+    12
+  ],
+  "evaluations": 5,
+  "ranking_storage_hours_planned": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "grid_note": "five-level H grid; oil comparator is 3 h. Not the 1 h ranking-grid root.",
+  "not_material_validation": true
+}

@@ -1,0 +1,19 @@
+{
+  "fingerprint": "a5315b9412c1b18eb45ea8cd6324200c653651f80461aded64ccc574f4c53a0f",
+  "frozen_pb_rating": true,
+  "net_8_vs_16_oil_percent": -0.0006613082993878194,
+  "net_8_vs_16_salt_percent": -0.0730228941133726,
+  "threshold_4_C": 195.88974475706146,
+  "threshold_8_C": 197.5585497803862,
+  "threshold_16_C": 198.0725914887745,
+  "threshold_abs_diff_8_16_C": 0.5140417083883051,
+  "threshold_abs_diff_4_16_C": 2.1828467317130276,
+  "screen_net_percent": 0.2,
+  "screen_threshold_C": 0.5,
+  "screen_passed_8_vs_16": false,
+  "net_4_vs_16_oil_percent": -0.003397575538366393,
+  "net_4_vs_16_salt_percent": -0.30805889452797386,
+  "best_hours_stable": true,
+  "recommended_segments": 16,
+  "note": "Keep the reported 103-case matrix at 4 segments until this file is accepted and the matrix is rebuilt."
+}

@@ -1,0 +1,294 @@
+%% Paper A -- Thermal Science and Engineering Progress (TSEP), research article
+%% Submission source prepared 2026-11-03 from revision-20260909/current (model fingerprint d994a0df...).
+%% Numbers trace to results/paper_a_revision/ and to analysis/ in this folder (ternary window, inventory check).
+\documentclass[review,1p,times]{elsarticle}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{lineno}
+\usepackage{hyperref}
+\usepackage[capitalise]{cleveref}
+\graphicspath{{./}}
+\journal{Thermal Science and Engineering Progress}
+\newcommand{\degC}{$^\circ$C}
+\emergencystretch=2em
+\begin{document}
+\begin{frontmatter}
+\title{How low must the freezing limit of a nitrate salt be? Freeze-protection cost sets the oil--salt parity boundary for cold-site parabolic-trough plants}
+\author[a]{Zhaohui Han\corref{cor1}}
+\ead{hanzhaohui@sepco3.com}
+\author[a]{Zengli Dai}
+\author[a]{Yuan Wei}
+\author[a]{Yu Xie}
+\author[a]{Dongxiang Wang}
+\affiliation[a]{organization={SEPCOIII Electric Power Construction Co., Ltd.},
+            city={Qingdao}, postcode={266100}, state={Shandong}, country={China}}
+\cortext[cor1]{Corresponding author.}
+
+\begin{abstract}
+Molten nitrate salt lets parabolic-trough plants deliver heat at 540\degC{} and store it directly, but at cold sites the receiver inventory must be kept above its freezing limit whenever the field is not collecting. This study asks how low that limit must be for a direct Solar-Salt plant to match a thermal-oil plant with indirect salt storage. A one-loop equivalent plant at Golmud, China (2801 m; annual DNI 1898 kWh\,m$^{-2}$) is simulated hourly with a segmented receiver enthalpy model, an explicit storage ledger, three receiver-maintenance policies and separate grid import and export accounts. With steady electric maintenance, salt needs 206 MWh of heating electricity per year against 6 MWh for oil; its net-energy levelized cost rises from 739 to 906 CNY\,MWh$^{-1}$, above the 846 CNY\,MWh$^{-1}$ of oil. A fixed-weather pressure experiment changes annual output by only 0.1\%, so the penalty comes from the freeze-protection burden rather than from air density. With storage re-optimised over hourly candidates, salt reaches parity once its minimum operating temperature falls to 196.5\degC. Across 98 storage-cost and accounting combinations, 61 give a parity temperature between 90 and 240\degC, and the cost-optimal storage moves between 0 and 7 h. A ternary-salt-like window of 170--500\degC{} gives 804 CNY\,MWh$^{-1}$, 4.7\% below oil, which would tolerate a salt price of about 10.8 CNY\,kg$^{-1}$ in the storage inventory. The results give salt developers a quantitative freezing-limit target and show which operating and accounting assumptions move it.
+\end{abstract}
+
+\begin{highlights}
+\item Electric freeze protection costs a Solar Salt trough 206 MWh/yr vs 6 MWh for oil
+\item Air-pressure effects at 2801 m change annual output by only 0.1\%
+\item Salt matches oil once its minimum operating temperature falls to about 197\degC
+\item Parity temperature and optimal storage shift with storage cost and accounting
+\item A 170--500\degC{} ternary-like window is 4.7\% cheaper than the oil reference
+\end{highlights}
+
+\begin{keyword}
+parabolic trough \sep molten salt \sep freeze protection \sep heat-transfer fluid \sep thermal energy storage \sep levelized cost
+\end{keyword}
+\end{frontmatter}
+\linenumbers
+
+\section{Introduction}
+Parabolic troughs are the most mature concentrating collector technology\cite{Kalogirou2004}. Most parabolic-trough plants use synthetic oil as the heat-transfer fluid (HTF), which limits the field outlet to about 400\degC{} and requires an oil--salt heat exchanger when the plant has molten-salt storage\cite{Price2002,FernandezGarcia2010,Herrmann2002}. Using nitrate salt in the field removes that exchanger, raises the delivery temperature and stores the field fluid directly\cite{Kearney2003,Vignarooban2015,Giaconia2021}. The penalty is the salt's high freezing limit: Solar Salt (NaNO$_3$--KNO$_3$, 60--40 wt\%) solidifies at roughly 220--240\degC, so every receiver, header and pipe must be kept warm, drained or reheated when the sun is not available\cite{Kearney2003,BonkBauer2022,Mehos2020}. China has built much of its recent concentrating solar power capacity on cold, high-altitude sites in Qinghai and Gansu\cite{CSPBlueBook2025,Lynch2025}, where this penalty is paid on most nights of the year.
+
+Operating experience with salt-filled trough loops is growing. The \'Evora molten-salt platform has run a 3.5 MW$_{th}$ trough with a ternary salt between about 180 and 500\degC{} and reports preheating, draining and cold-spot management as central operating tasks\cite{Dicke2024}; loop-wise flow control has been tested on the same platform\cite{Kotzab2025}. Laboratory work has measured solidification and melting of Solar Salt in evacuated and non-evacuated receiver tubes\cite{Russo2025}, and tank design practice for molten-salt storage is well documented\cite{Prieto2024,Kelly2006}. These studies show that freeze protection is an engineering cost that recurs throughout plant life, not a one-off design detail.
+
+Materials research aims to reduce that cost by lowering the freezing limit. Quaternary nitrate mixtures\cite{Bonk2022}, binary to quaternary nitrate phase diagrams\cite{Wang2025a}, quinary nitrate/nitrite mixtures\cite{WangY2024} and lithium-containing mixtures\cite{WangY2025} report melting values well below that of Solar Salt. These studies also show why one temperature cannot describe a salt: melting onset, liquidus and crystallisation on cooling differ by tens of kelvin, and the upper stability limit often falls when the lower limit falls\cite{Bonk2022,WangY2024}. A material developer therefore needs a system-level target. The question is how low the usable minimum temperature must be before a salt-HTF plant becomes cheaper than an oil plant at a given site, and how that target depends on storage, operating policy and cost.
+
+The closest system study is that of Dersch et al.\cite{Dersch2025}, who compared VP-1 oil, Solar Salt and a ternary salt in parabolic-trough plants at three sunny sites with several storage capacities. In their model, freeze protection draws on stored heat first and then on natural-gas auxiliary heating; electric freeze protection was not considered. They found the ternary salt to give the lowest levelized cost at all three sites; Solar Salt beat oil clearly at the high-DNI Moroccan site, but at the other two sites only with more than 12 h of storage. Energy--exergy--economic--environmental studies of trough systems have examined other configurations and fluids\cite{Khandelwal2024,Said2022,Singh2024}. Altitude effects have been studied for flat-plate collectors\cite{Wang2022b}, and receiver heat-loss models have been reviewed\cite{Alamdari2024}. None of these studies expresses the oil--salt comparison at a cold site as a required freezing limit.
+
+This study fills that gap for a cold, high-altitude site with electric freeze protection (\cref{tab:novelty}). It makes four contributions. First, a fixed-weather pressure experiment separates the effect of air density on receiver heat loss from the effect of freeze protection. Second, three receiver-maintenance policies and two electricity-accounting conventions are compared on one hourly ledger with separate grid import and export. Third, the comparison is expressed as a parity minimum operating temperature, with storage re-optimised over hourly candidates and the target mapped over 49 storage-cost combinations. Fourth, a ternary-salt-like operating window and a raw-material inventory check translate the target into a cost allowance that material developers can use.
+
+\begin{table}[htbp]\centering\small
+\caption{Scope of this study compared with the closest prior system study.}\label{tab:novelty}
+\begin{tabularx}{\linewidth}{lXX}\toprule
+Aspect & Dersch et al. 2025\cite{Dersch2025} & This study \\\midrule
+Fluids & VP-1 oil, Solar Salt, ternary salt & VP-1 oil, Solar Salt, ternary-salt-like window \\
+Sites & Three sunny sites (Morocco, United Arab Emirates, Spain) & Golmud, China: 2801 m, 2550 h below 0\degC{} in the TMY \\
+Freeze protection & Stored heat first, then natural-gas auxiliary; electric heating not modelled & Electric steady maintenance, thermal inertia with start-up debit, and stored-heat supply \\
+Electricity accounting & Net generation & Hourly import and export, net-energy and export-based levelized cost \\
+Storage & Several capacities (capacity factors 0.3--0.8) & 0--12 h in 1 h steps, re-optimised for each cost case \\
+Main output & Levelized cost ranking by site and storage & Parity minimum operating temperature and cost allowance over 98 cost and accounting cases \\
+\bottomrule\end{tabularx}\end{table}
+
+\section{Methods}
+\Cref{fig:schematic} shows the two plant configurations and the boundaries of the energy ledger. Both plants share the same site, weather, collector loop and power-block model; they differ in HTF, field temperatures, storage arrangement and freeze-protection demand.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.95\linewidth]{Figure_1.pdf}
+\caption{System boundaries. (a) Direct molten-salt plant: the field heats Solar Salt from 290 to 540\degC{} and charges a two-tank store directly. (b) Oil plant: the field heats VP-1 from 290 to 390\degC{} and charges a 375/305\degC{} salt store through a counterflow oil--salt heat exchanger. In both plants the receiver is kept above $T_{min}+12$ K when the field is not collecting, and electricity for this heating is drawn from generation or imported from the grid on an hourly ledger.}\label{fig:schematic}
+\end{figure}
+
+\subsection{Site, weather and pressure counterfactual}
+The site is Golmud (36.42$^\circ$ N, 94.90$^\circ$ E, 2801 m). A licensed Solargis typical meteorological year (TMY)\cite{WilcoxMarion2008} supplies hourly direct normal irradiance (DNI), ambient temperature and wind speed. Annual DNI is 1898 kWh\,m$^{-2}$, mean ambient temperature is 7.1\degC, the minimum is $-18.8$\degC{} and 2550 h are below 0\degC. The TMY timestamps are local standard time at the end of each interval, and solar geometry is evaluated at the interval midpoint. An idealised REST2 clear-sky year\cite{Gueymard2008} at a constant 10\degC{} and 3 m\,s$^{-1}$ serves as a resource counterfactual.
+
+To isolate air density, the pressure experiment changes only the air-property elevation between 0 and 2801 m. Weather, solar geometry, optics, sky temperature and equipment rating are unchanged. Pressure follows the U.S. standard atmosphere\cite{USATM1976},
+\begin{equation}
+p(z)=101325\,(1-2.25577\times10^{-5}z)^{5.25588},\qquad \rho=\frac{p(z)}{287.05\,T},
+\end{equation}
+so that density at 2801 m is 0.710 of its sea-level value at the same temperature. Sky temperature follows Swinbank\cite{Swinbank1963} in all cases.
+
+\subsection{Collector loop and receiver}
+The loop is 600 m long, made of four 150 m assemblies with a 5.77 m aperture (3462 m$^2$). Absorbed power per unit length is
+\begin{equation}
+q'_{abs}=DNI\,W\cos\theta\,\rho_m\gamma\tau_g\alpha_a c_{clean}K_{IAM}(\theta)\,\eta_{end}(\theta),
+\end{equation}
+with mirror reflectance 0.935, collection factor 0.92, glass transmittance 0.96, absorptance 0.955, cleanliness 0.95 and the EuroTrough incidence-angle modifier. The receiver uses an absorber--glass two-node balance based on the Forristall model\cite{Forristall2003}, with radiative transfer across the evacuated annulus and convection plus radiation from the glass to the environment. External convection uses the Churchill--Bernstein cross-flow correlation\cite{Churchill1977} with Sutherland air viscosity\cite{Sutherland1893}, and internal convection uses the laminar limit or the Dittus--Boelter correlation\cite{Incropera2006}. The overall structure follows established trough performance models\cite{Wagner2011}. Absorber emittance is $0.062+2.00\times10^{-7}T_a^2$ ($T_a$ in \degC), following the PTR70 characterisation\cite{Burkholder2009}. Each nonlinear receiver solution must close its heat balance to within $10^{-4}$ W\,m$^{-1}$.
+
+The field runs at variable flow to reach 540\degC{} for salt and 390\degC{} for oil from a common 290\degC{} cold header. Heat loss along the loop follows an axial enthalpy march,
+\begin{equation}
+\dot m\frac{dh}{dx}=q'_{abs}-q'_{loss}(T),\qquad h(T)=\int_{T_c}^{T}c_p(\theta)\,d\theta,
+\end{equation}
+solved with a midpoint predictor--corrector on 16 segments. Flow is bounded between 0.5 and 60 kg\,s$^{-1}$: if the target outlet cannot be reached at minimum flow, collection stops; if it is exceeded at maximum flow, the field defocuses. Collection also requires DNI $\ge$ 50 W\,m$^{-2}$, solar zenith below 88$^\circ$ and incidence below 75$^\circ$. The solar energy input $E_{sun}=A\sum_t DNI_t\Delta t$ counts every hour, including hours rejected by these gates.
+
+\subsection{Storage and power block}
+All annual cases use a solar multiple of 2.5. The power-block thermal rating is the field's design-point output (900 W\,m$^{-2}$, normal incidence, 25\degC, 3 m\,s$^{-1}$) divided by 2.5, which gives 0.859 MW$_{th}$ and 0.340 MW$_e$ net for salt and 0.898 MW$_{th}$ and 0.298 MW$_e$ for oil. Storage is a fixed-temperature reservoir,
+\begin{equation}
+E_{t+1}=E_t+E_{ch}-E_{dis}-E_{TES\rightarrow rec}-E_{loss},\qquad 0\le E_t\le E_{cap},
+\end{equation}
+starting empty. Direct salt storage operates between 540 and 290\degC. For oil, one 15 K counterflow approach on every exchanger end fixes the salt tanks at 375/305\degC, the charge-side oil return at 320\degC{} and discharged oil at 360\degC. Only the pinch-feasible part of excess field enthalpy can be stored; the rest is counted as dumped return heat at the cold header. Tank loss is set to 1.5\% of capacity per day at the reference hot-to-ambient temperature difference and is met first from stored heat and then by electric heating.
+
+When field and storage supply the power block together, the mixed inlet enthalpy is the mass-weighted mean of the two streams. Gross efficiency is 0.74 of the Carnot efficiency between a turbine-inlet temperature 28 K below the HTF supply and 45\degC{} condensation; a fixed 10\% parasitic fraction gives net output. Receiver and tank heating are counted separately from this fraction. Storage discharges in all non-valley hours. This dispatch rule is a simple heuristic rather than an optimised schedule.
+
+\subsection{Receiver maintenance policies and electricity ledger}
+When the field is not collecting, the receiver must stay above a guard temperature $T_g=T_{min}+12$ K. The baseline $T_{min}$ is 238\degC{} for Solar Salt and 12\degC{} for VP-1. Three policies are compared:
+\begin{enumerate}
+\item \emph{Steady}: the receiver heat loss at $T_g$ is supplied electrically in every non-collecting hour.
+\item \emph{Thermal inertia}: a lumped receiver inventory of fluid and metal cools from the cold-header temperature on a 300 s internal step, and heating starts only when it reaches $T_g$. Before collection resumes, solar heat must reheat the inventory to 290\degC; this start-up debit is subtracted from delivered heat.
+\item \emph{Inertia with storage supply}: as policy 2, but the heating demand is met from storage when the storage delivery temperature exceeds $T_g$; this heat is then unavailable for generation.
+\end{enumerate}
+Electric heating is assumed to convert electricity to heat at unity efficiency. A receiver-off case, which ignores freeze protection, is computed as an explicit counterfactual. For lower $T_{min}$, the Solar Salt sensible-property correlation is retained and extrapolated; no phase change, draining or supercooling credit is modelled.
+
+At each hour the ledger separates generation, on-site heating, export and import:
+\begin{equation}
+E_{exp,t}=\max(E_{gen,t}-E_{heat,t},0),\qquad E_{imp,t}=\max(E_{heat,t}-E_{gen,t},0).
+\end{equation}
+
+\subsection{Cost model and exergy indicator}
+Capital cost comprises the field at 1200 CNY\,m$^{-2}$, storage at 155 CNY\,kWh$_{th}^{-1}$, an oil--salt exchanger increment of 140 CNY\,kWh$_{th}^{-1}$ for the indirect plant, and the power block at $7.8\times10^6$ CNY\,MW$_e^{-1}$ of net rating. Annual O\&M is 2\% of capital, project life 30 years and discount rate 8\%. These values form a common screening basis rather than traced procurement prices; \cref{sec:ternary} checks the storage values against current raw-material prices, and \cref{sec:costscan} varies them. With annualised cost $C_a=CAPEX\,(CRF+0.02)$, two conventions are reported:
+\begin{equation}
+LCOE_{net}=\frac{C_a}{E_{exp}-E_{imp}},\qquad
+LCOE_{exp}=\frac{C_a+\sum_t p_tE_{imp,t}}{E_{exp}}.
+\end{equation}
+The net-energy convention charges imported electricity at the plant's own cost; the export convention buys it at the tariff $p_t$ of 1.2/0.6/0.3 CNY\,kWh$^{-1}$ for peak, flat and valley hours (peak 10:00--13:00 and 18:00--21:00; valley 23:00--06:00). The tariff is illustrative, not a contracted Golmud price. Solar exergy follows Petela\cite{Petela2003}, and the design-point stream exergy increment is $\Delta\dot B=\dot m\int_{T_c}^{T_h}c_p(T)(1-T_0/T)\,dT$.
+
+\subsection{Parity search and cost scan}\label{sec:method-scan}
+The parity temperature is the $T_{min}$ at which the lowest salt levelized cost over the storage candidates equals the lowest oil levelized cost. Storage candidates are every integer hour from 0 to 12 h; the reporting matrix in \cref{tab:annual} also uses a coarser 0/3/6/9/12 h grid. $T_{min}$ is scanned from 90 to 240\degC{} in 1 K steps on a pre-computed library of annual results. Each bracketed crossing is then refined with Brent's method on the full annual model, to 0.01 K and a cost residual below 0.01 CNY\,MWh$^{-1}$. To test cost sensitivity, the salt and oil storage cost bases are multiplied independently by 0.5, 0.75, 1, 1.25, 1.5, 2 and 3, giving 49 combinations under each of the two conventions. Storage duration is re-selected for every combination and temperature. A combination with no crossing in 90--240\degC{} is reported as such; this finite scan does not prove that no crossing exists outside it.
+
+\section{Model verification}
+The receiver model was compared with the 11 measured heat-loss points of the PTR70 test\cite{Burkholder2009}, matching the measured absorber temperature at each point (\cref{fig:verify}, left). The mean absolute difference is 3.29 W\,m$^{-1}$ and the maximum is 12.38 W\,m$^{-1}$. Because the emittance correlation comes from the same receiver class, this is a calibration-consistency check rather than an independent validation.
+
+Axial discretisation converges quickly at design irradiance (\cref{fig:verify}, right). With the power-block rating frozen, 8 and 16 segments differ in annual net electricity by $-0.073$\% for salt and $-0.001$\% for oil, and the parity temperature on the five-level storage grid moves by 0.43 K. Near the 50 W\,m$^{-2}$ collection cutoff, 4 and 16 segments differ by up to 5.59\% in instantaneous useful heat; 16 segments are therefore used throughout. The storage ledger closes to within $9.5\times10^{-7}$ J per hourly step in all 103 annual cases, and receiver standby heating changes by about 1\% between 600 and 60 s internal steps.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{Figure_2.pdf}
+\caption{Model checks. Left: receiver heat loss against the 11 PTR70 measurements (calibration consistency). Right: design-point useful heat relative to the 16-segment solution versus the number of axial segments.}\label{fig:verify}
+\end{figure}
+
+At the direct-delivery design point the solar exergy account closes (\cref{fig:exergy}). Net electricity is 29.3\% of incident solar exergy for salt and 25.7\% for oil. The salt plant's higher delivery temperature therefore gives it a clear design-point advantage, which the annual results below must overcome.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{Figure_3.pdf}
+\caption{Design-point solar exergy account with direct delivery (storage bypassed). Field and power-block bars include both losses and unutilised exergy leaving the boundary.}\label{fig:exergy}
+\end{figure}
+
+\section{Results}
+\subsection{The freeze-protection burden, not air density, drives the site effect}\label{sec:burden}
+With steady maintenance, the 6 h salt plant uses 206.5 MWh of electricity per year to keep its receiver at 250\degC; the 3 h oil plant uses 5.7 MWh. This salt demand equals 18.4\% of the net output the same plant would deliver without freeze protection (1120.8 MWh). It is nearly constant through the year, between 16.1 and 18.3 MWh per month (\cref{fig:monthly}), because the receiver is held about 250 K above ambient in every season. The oil demand is small and seasonal, from 0.23 MWh in July to 0.74 MWh in December and January.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{Figure_4.pdf}
+\caption{Monthly heating electricity for the 6 h designs on the Golmud TMY under steady maintenance. Receiver heating and supplementary tank heating are shown separately.}\label{fig:monthly}
+\end{figure}
+
+Air density matters much less. Moving the air properties from 0 to 2801 m with fixed weather changes the salt plant's annual net output from 913.30 to 914.32 MWh (+0.11\%) and its receiver heating from 206.73 to 206.48 MWh. The oil plant's net output changes from 977.75 to 977.74 MWh. Lower density reduces external convection from the glass envelope, but in an evacuated receiver this term is small next to the freeze-protection demand. At this site the relevant altitude effect is therefore the cold climate and long non-collecting hours, not the thin air.
+
+\subsection{Annual ranking and storage duration}
+\Cref{tab:annual} and \cref{fig:storage} show how freeze protection reverses the ranking. Under clear-sky weather with no receiver maintenance, salt is 16\% cheaper than oil. On the TMY without maintenance, salt is still 12\% cheaper (738.7 against 840.9 CNY\,MWh$^{-1}$). Steady maintenance raises the salt cost to 905.5 CNY\,MWh$^{-1}$ but changes the oil cost only from 840.9 to 846.0 CNY\,MWh$^{-1}$, so oil becomes 6.6\% cheaper. Re-optimising storage over integer hours moves the oil optimum from 3 to 2 h (843.7 CNY\,MWh$^{-1}$) and keeps the salt optimum at 6 h; the ranking does not change. Scaling the optical input by $\pm5$\% does not change it either: at +5\%, salt (6 h) costs 856.9 and oil (3 h) 822.5 CNY\,MWh$^{-1}$.
+
+\begin{table}[htbp]\centering\small
+\caption{Lowest net-energy levelized cost on the 0/3/6/9/12 h storage grid.}\label{tab:annual}
+\begin{tabular}{llrrr}\toprule
+Weather / receiver maintenance & HTF & Storage (h) & Net output (MWh) & LCOE$_{net}$ (CNY\,MWh$^{-1}$) \\\midrule
+Clear sky / off & Salt & 6 & 1905.7 & 434.5 \\
+Clear sky / off & Oil & 3 & 1532.0 & 516.9 \\
+TMY / off & Salt & 6 & 1120.8 & 738.7 \\
+TMY / off & Oil & 3 & 941.8 & 840.9 \\
+TMY / steady & Salt & 6 & 914.3 & 905.5 \\
+TMY / steady & Oil & 3 & 936.2 & 846.0 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{Figure_5.pdf}
+\caption{Net-energy levelized cost against storage duration. Left: clear-sky counterfactual without receiver maintenance. Right: Golmud TMY with steady receiver maintenance.}\label{fig:storage}
+\end{figure}
+
+\subsection{Maintenance policy and electricity accounting}
+How the receiver is kept warm changes the gap but, under the net-energy convention, not the ranking (\cref{fig:policy}). Allowing the receiver to cool on its thermal inertia lowers the salt cost from 905.5 to 892.9 CNY\,MWh$^{-1}$ (6 h), and supplying the remaining demand from storage lowers it further to 872.3 CNY\,MWh$^{-1}$, because 33.7 MWh of stored heat replaces electric heating. For oil the inertia policy is worse than steady heating (866.5 against 846.0 CNY\,MWh$^{-1}$ at 3 h): its standby loss is small, but reheating the cooled inventory before each start costs 91.3 MWh of solar heat per year.
+
+The accounting convention matters more. Under the export convention, imported electricity is bought at the time-of-use tariff, which is mostly the valley or flat price at night, rather than at the plant's own cost. Salt then costs 843.9 CNY\,MWh$^{-1}$ with steady maintenance and 825.3 CNY\,MWh$^{-1}$ with inertia and storage supply, against 841.7 CNY\,MWh$^{-1}$ for oil. The best salt option is therefore 2\% cheaper than the best oil option under the export convention and 3\% more expensive under the net-energy convention. A ranking at this site is only meaningful once the accounting rule is stated.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{Figure_6.pdf}
+\caption{Levelized cost by receiver-maintenance policy for the 6 h salt and 3 h oil designs under the net-energy (left) and export-based (right) conventions.}\label{fig:policy}
+\end{figure}
+
+\subsection{The parity freezing limit}
+Lowering the minimum operating temperature lowers the guard temperature and with it the steady receiver loss. \Cref{fig:threshold} shows the result on the hourly storage candidates. The salt lower envelope reaches the 2 h oil optimum at $T_{min}=196.5$\degC, 41.5 K below the 238\degC{} baseline. On the coarser five-level grid, with a 3 h oil comparator, the crossing is at 198.4\degC, so the storage discretisation shifts the target by 1.9 K. Under the export convention the crossing is at 234.2\degC, only 3.8 K below the baseline, consistent with the near-parity found above.
+
+The right panel of \cref{fig:threshold} converts the same curves into an allowable change in annualised system cost, $\delta C_a/C_a=LCOE_{oil}/LCOE_{salt}-1$, at unchanged output. At $T_{min}=90$\degC{} salt could carry about 10\% more annualised cost and still match oil. At 238\degC{} it would need about 7\% less. This allowance applies to the whole system cost, not to the salt price alone; \cref{sec:ternary} converts it into a salt price.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{Figure_7.pdf}
+\caption{Effect of the assumed minimum operating temperature of the salt. Left: net-energy levelized cost of selected storage durations, their hourly lower envelope and the best oil design (2 h); vertical lines mark the hourly (196.5\degC) and five-level (198.4\degC) parity temperatures. Right: allowable change in annualised system cost relative to the best oil design.}\label{fig:threshold}
+\end{figure}
+
+\subsection{Sensitivity of the target and the storage optimum to storage cost}\label{sec:costscan}
+Storage cost moves both the optimal storage duration and the parity temperature. With inherited costs, the salt optimum is 5--6 h over the scanned temperatures, and the leading candidates lie within 0.1\% of each other (\cref{fig:hours}a). Across the 49 net-energy cost combinations, the salt optimum ranges over 2, 4, 5 and 6 h and the oil optimum over 0--4 h (\cref{fig:hours}b). The export convention adds 7 h for salt. No combination selects more than 7 h for salt or 4 h for oil, so the 12 h upper bound is never active. At a solar multiple of 2.5 and these cost levels, the plants favour short storage, unlike the large-storage cases in which Dersch et al.\ found Solar Salt competitive\cite{Dersch2025}.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{Figure_8.pdf}
+\caption{Cost-optimal storage duration. (a) Salt optimum over the hourly candidates against the assumed minimum operating temperature, with the band within 0.1\% of the best and the oil optimum. (b) Distribution of the optimum over the 49 net-energy cost combinations, evaluated at the 90\degC{} scan floor.}\label{fig:hours}
+\end{figure}
+
+\Cref{fig:parity} maps the parity temperature over the cost combinations. Of the 98 combinations and conventions, 61 have a crossing between 90 and 240\degC. In 25 the salt envelope is cheaper throughout the scanned range and in 12 the oil envelope is cheaper throughout. Under the net-energy convention, halving the salt storage cost basis raises the target from 196.5 to 230.1\degC, so Solar Salt itself almost suffices; a 1.5-fold increase lowers it to 160.1\degC{} and doubling to 119.2\degC. A 1.5-fold increase in the oil storage basis raises the target to 218.2\degC. The target is therefore as sensitive to the storage cost of the indirect oil plant as to that of the salt plant.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{Figure_9.pdf}
+\caption{Parity minimum operating temperature over the salt (columns) and oil (rows) storage-cost multipliers, under the net-energy (left) and export-based (right) conventions. S or O: no crossing in 90--240\degC{} because the salt (S) or oil (O) envelope is cheaper throughout. The outlined cell is the inherited cost basis.}\label{fig:parity}
+\end{figure}
+
+\subsection{A ternary-salt-like window and the raw-material check}\label{sec:ternary}
+Real low-melting salts trade a lower freezing limit for a lower upper limit. Commercial ternary Ca(NO$_3$)$_2$--KNO$_3$--NaNO$_3$ mixtures are typically operated between about 170 and 500\degC\cite{Dersch2025,Dicke2024}. \Cref{tab:ternary} therefore adds a case with a 500\degC{} hot side and $T_{min}=170$\degC{}, computed with the same model and storage re-optimised over 0--12 h. The Solar Salt sensible-property correlation is retained, so this is a ternary-salt-like window rather than a model of a specific product.
+
+\begin{table}[htbp]\centering\small
+\caption{Effect of the salt operating window (Golmud TMY, steady maintenance). The allowance is $LCOE_{oil}/LCOE_{salt}-1$ against the 2 h oil optimum (843.7 CNY\,MWh$^{-1}$ net, 840.1 CNY\,MWh$^{-1}$ export).}\label{tab:ternary}
+\begin{tabular}{lrrrrr}\toprule
+Salt window & Storage & LCOE$_{net}$ & LCOE$_{exp}$ & Allowance & Parity $T_{min}$ \\
+(hot / $T_{min}$, \degC) & (h) & \multicolumn{2}{c}{(CNY\,MWh$^{-1}$)} & (net) & (net, \degC) \\\midrule
+540 / 238 (Solar Salt) & 6 & 905.5 & 843.9 & $-6.8$\% & 196.5 \\
+500 / 238 & 6$^{a}$ & 889.5 & 831.2 & $-5.1$\% & 207.3 \\
+500 / 170 (ternary-like) & 5 & 804.2 & 780.5 & $+4.9$\% & -- \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize $^{a}$Best of 3, 6 and 9 h. The 500\degC{} parity temperature uses hourly candidates.}
+\end{tabular}\end{table}
+
+The lower hot side alone helps slightly: at 238\degC, a 500\degC{} field costs 889.5 against 905.5 CNY\,MWh$^{-1}$ at 540\degC, because lower receiver losses outweigh the lower cycle efficiency. With a 500\degC{} hot side the parity temperature rises from 196.5 to 207.3\degC. The ternary-like window at 170\degC{} lies 37 K below that target and gives 804.2 CNY\,MWh$^{-1}$, 4.7\% below oil. Under the export convention the 500\degC{} salt envelope is cheaper than oil over the whole 90--240\degC{} range. This agrees with Dersch et al., who found the ternary salt cheapest at all their sites\cite{Dersch2025}.
+
+The inherited storage cost can be compared with current raw-material prices. A domestic quotation of 4.10 CNY\,kg$^{-1}$ for nitrate salt was used; it does not specify grade, tax or delivery terms. With the model's sensible-enthalpy integral, a 540/290\degC{} direct store holds 378.6 kJ per kilogram of salt, or 9.51 kg\,kWh$_{th}^{-1}$, which is 39 CNY\,kWh$_{th}^{-1}$ of salt, or 25\% of the 155 CNY\,kWh$_{th}^{-1}$ basis. The 375/305\degC{} indirect store holds only 105.1 kJ\,kg$^{-1}$, so it needs 34.3 kg\,kWh$_{th}^{-1}$ and 140 CNY\,kWh$_{th}^{-1}$ of salt, 48\% of its 295 CNY\,kWh$_{th}^{-1}$ basis. Both shares are plausible for two-tank storage, where tanks, insulation, foundations and heat exchangers make up the rest\cite{Kelly2006,Kurup2015}. Because the indirect store needs 3.6 times more salt per unit of stored energy, a change in salt price changes the oil plant's storage cost more than the salt plant's. This is one reason why the parity target in \cref{fig:parity} responds to the oil cost basis.
+
+The same calculation gives a price allowance for the ternary-like window. Its 4.9\% allowance corresponds to 0.37 million CNY of extra capital for the 5 h plant. Its 500/290\degC{} store needs 11.3 kg\,kWh$_{th}^{-1}$, so the 4363 kWh$_{th}$ store holds 49.5 t of salt, 8.0 t more than a 540\degC{} store of equal capacity; the flat 155 CNY\,kWh$_{th}^{-1}$ basis does not price that extra salt. After deducting it, the allowance would still tolerate a ternary salt price of about 10.8 CNY\,kg$^{-1}$, 2.6 times the Solar Salt quotation, if all extra cost were in the storage inventory. Salt in the field piping and receivers is not costed separately in the model, so this is an upper estimate.
+
+\section{Discussion}
+\subsection{What sets the target}
+The salt plant's freeze-protection demand is almost independent of season (\cref{fig:monthly}). It is set by how many hours the field is idle and by how far the guard temperature lies above ambient, and at 250\degC{} the guard term dominates. A cold winter adds only a few percent to this demand, whereas the oil demand triples. Lowering the freezing limit therefore acts on the largest term, which explains why the parity target is a temperature and why it lies at about 197\degC{} rather than close to ambient. The same mechanism makes storage-supplied maintenance attractive, as Dersch et al.\ also recommend\cite{Dersch2025}. In this plant, however, storage supply alone does not close the gap under the net-energy convention.
+
+\subsection{Implications for salt development}
+For a salt to be useful at this site, its \emph{operating} minimum, including the guard margin and the liquidus or crystallisation temperature, must lie below roughly 197\degC{} for a 540\degC{} plant, or 207\degC{} for a 500\degC{} plant. A low melting onset is not enough: Bonk et al.\ report a quaternary salt with a melting onset of 99.4\degC{} but a liquidus of 136.3\degC, with stability limited to about 500\degC\cite{Bonk2022}, and a quinary nitrate/nitrite mixture shows crystallisation values that drift upward from 122.4 to about 129.5\degC{} after thermal cycling\cite{WangY2024}. On those figures, several published low-melting candidates would pass the temperature target with margin. Whether they are worthwhile then depends on their upper limit, long-term stability, corrosion behaviour and price. The ternary-like case suggests that a salt operating between 170 and 500\degC{} could cost up to about 2.6 times as much as Solar Salt in the storage inventory and still break even with oil at Golmud.
+
+\subsection{Limitations}
+The plant is a one-loop equivalent (0.34 MW$_e$) with costs scaled linearly; a utility-scale plant adds fixed costs, header and piping inventory, and start-up effects that may change the comparison\cite{Akar2024}. The power block uses a fixed fraction of Carnot efficiency, and the oil--salt exchanger is pinch-feasible but has no UA or pressure-drop design. Receiver maintenance uses a lumped inventory without joints, headers or heat-tracing zones, and no draining or freeze-recovery strategy is modelled. The capital costs are a screening basis; the raw-material check supports their order of magnitude but not a procurement estimate. Salt properties below 238\degC{} are extrapolated from the Solar Salt correlation. Finally, one TMY does not cover inter-annual or extreme-cold variability. The receiver model is consistent with laboratory heat-loss data, but field measurements of freeze-protection electricity would be needed to confirm the absolute demand.
+
+\section{Conclusions}
+An hourly model of a one-loop parabolic-trough plant at Golmud compared direct Solar Salt with thermal oil and indirect salt storage under electric freeze protection. The main findings are:
+\begin{enumerate}
+\item Steady electric receiver maintenance costs the 6 h salt plant 206.5 MWh per year, 18.4\% of its output without freeze protection, against 5.7 MWh for oil. This reverses a 12\% salt advantage into a 6.6\% oil advantage in net-energy levelized cost (905.5 against 846.0 CNY\,MWh$^{-1}$).
+\item Air-density effects at 2801 m change annual output by only 0.11\%. The site effect comes from the freeze-protection burden, which is nearly constant through the year.
+\item With storage re-optimised over hourly candidates, salt matches oil when its minimum operating temperature falls to 196.5\degC{} (net-energy convention) or 234.2\degC{} (export convention). Across 98 cost and accounting combinations, 61 have a parity temperature between 90 and 240\degC, and the cost-optimal storage stays between 0 and 7 h.
+\item Thermal-inertia operation and storage-supplied maintenance reduce the salt cost to 872.3 CNY\,MWh$^{-1}$; under the export convention they make salt 2\% cheaper than oil.
+\item A ternary-salt-like window of 170--500\degC{} gives 804.2 CNY\,MWh$^{-1}$, 4.7\% below oil, and would tolerate a storage salt price of about 10.8 CNY\,kg$^{-1}$, 2.6 times the Solar Salt quotation used here.
+\end{enumerate}
+These figures give material developers a concrete target and show that storage cost, maintenance policy and electricity accounting must be stated alongside any claim that a salt is cheaper than oil at a cold site.
+
+\section*{Nomenclature}
+\begin{tabular}{ll}
+$A$ & Aperture area (m$^2$)\\
+$C_a$ & Annualised fixed cost (CNY\,yr$^{-1}$)\\
+$CRF$ & Capital recovery factor\\
+$E$ & Energy (MWh)\\
+$h$ & Specific sensible enthalpy (J\,kg$^{-1}$)\\
+$\dot B$ & Exergy rate (W)\\
+$\dot m$ & Mass flow (kg\,s$^{-1}$)\\
+$p_t$ & Electricity tariff in hour $t$ (CNY\,kWh$^{-1}$)\\
+$T_c,T_h,T_g$ & Cold, hot and guard temperatures\\
+$T_{min}$ & Minimum operating temperature of the HTF\\
+LCOE & Levelized cost of electricity (CNY\,MWh$^{-1}$)\\
+TES & Thermal energy storage\\
+TMY & Typical meteorological year
+\end{tabular}
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this work the authors used ChatGPT and Claude to assist with code development, computational checks, figure preparation and language editing. After using these tools, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Zhaohui Han:} Conceptualization, Methodology, Formal analysis, Visualization, Writing -- original draft. \textbf{Zengli Dai:} Supervision, Resources, Funding acquisition, Writing -- review \& editing. \textbf{Yuan Wei:} Methodology, Supervision, Project administration. \textbf{Yu Xie:} Investigation, Software, Writing -- review \& editing. \textbf{Dongxiang Wang:} Validation, Data curation, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors are employed by SEPCOIII Electric Power Construction Co., Ltd. This research was funded by POWERCHINA GROUP (grant number DJ-ZDXM-2025-19), the parent company of SEPCOIII. The authors declare no other competing interests.
+
+\section*{Funding}
+This research was funded by POWERCHINA GROUP, grant number DJ-ZDXM-2025-19.
+
+\section*{Data availability}
+The model source code, configuration and derived results are available at \url{https://github.com/han348661657/msptc} and archived at Zenodo (\url{https://doi.org/10.5281/zenodo.20896806}); the version used for this article is tagged \texttt{paper-a-tsep-2026}. The hourly Solargis TMY is licensed and is not redistributed; an equivalent TMY can be supplied through the \texttt{--tmy-file} option for a replacement-weather run. An earlier version of this work was posted as a preprint (\url{https://doi.org/10.31224/7442}).
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

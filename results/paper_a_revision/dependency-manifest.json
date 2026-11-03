@@ -1,0 +1,112 @@
+{
+  "created_utc": "2026-10-13T07:09:52Z",
+  "model_fingerprint": "d994a0dfa59e077a8a18094f9459536097cddddf38dbdb09a661129382ce41f5",
+  "weather_file": "data\\CHN_QH_GEERMU_TMY3.csv",
+  "weather_sha256": "473c93e3b1a7e8311236a8f5fbc8338fe5b9bc743ed85217670e5e593f4a2925",
+  "economics": {
+    "config_file": "config\\default.json",
+    "config_sha256": "5b2485347795e080098ab9d5531b476145d8edcb5c6092bb6bad1a60e5660dec",
+    "identity_sha256": "bd4142644ebee4cc30726d93a32a5a46cc2fd269d34897436c182b34dcbcc223",
+    "values": {
+      "economics": {
+        "field_cost_per_m2": 1200.0,
+        "storage_cost_per_kWhth": 155.0,
+        "oil_salt_hx_cost_per_kWhth": 140.0,
+        "powerblock_cost_per_MW": 7800000.0,
+        "opex_frac": 0.02,
+        "discount_rate": 0.08,
+        "lifetime_years": 30
+      },
+      "market": {
+        "peak_hours": [
+          10,
+          11,
+          12,
+          18,
+          19,
+          20
+        ],
+        "valley_hours": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          23
+        ],
+        "price_peak": 1.2,
+        "price_flat": 0.6,
+        "price_valley": 0.3
+      }
+    }
+  },
+  "scripts": {
+    "scripts/run_paper_a_revision.py": "a1089fcafbc0ef35dc1b8f3420f217865b807a2d067b0ead79a7b8f94cdf4de2",
+    "scripts/run_system_annual.py": "8fb1ff57aaeb63dcada14410d7ca6eff56cb53d7fd27bb82641a1e9929de1611",
+    "scripts/paper_a_grids.py": "42b24774edfad45e2f7699efd7e3c3cc0b657ef581e8f5c00ae2d32b56edb729",
+    "scripts/paper_a_dependencies.py": "70fa6223d6c3e4925f9177f10ea96237d9ee46bc41ac3de5b99035dd989063ad",
+    "scripts/refine_paper_a_threshold.py": "626bd86fd84fb13c0042e25c3052b770b62d0159e7b76c027bb6bae78b92697f",
+    "scripts/run_paper_a_segment_convergence.py": "d787e1dc541d58ee73b6ff8a98aab24d4ded354917e0ac719d968aaec30313a1",
+    "scripts/run_paper_a_storage_hour_refine.py": "82141610d9ca694600677461d5ff989497e05af6450fb21e83e6f2fb73f80b3d",
+    "scripts/run_paper_a_wp3_library.py": "d4401bb00ae04f5bbd8830c333f418997fbd810e365b038a76fd3e63ef60bf6e",
+    "scripts/run_paper_a_cost_sensitivity.py": "8c8739e009cde1142b923919b0fc10582c44dda464761ec4dee5be9af6c5886d",
+    "scripts/run_paper_a_cost_sensitivity_1h.py": "da2ed135b5b63f6cf8687a4e92db64ce0ac06742ac49e955aa20ee601e960e12",
+    "scripts/report_paper_a_wp3.py": "d6ff78121b50908a3fb2b2cdebd6f58df350a2e652647dd35c408f4aa68b094f",
+    "scripts/paper_a_cost_figures.py": "daab56ae3822a4a739a974dddfb6e8d4714f82463b4af933754e0b9ea1ff2ee6",
+    "scripts/validate_paper_a_revision.py": "14c4e063c7d3423c764b59011e812d02596c656afb9aa53d7a0d4a46394927a0",
+    "scripts/build_paper_a_revision.py": "d0780c5f25f3bbb813e2f300a58331e5f60195a38fad233aa6e177200a72023b",
+    "msptc/paper_a_revision.py": "2952a102a1cedfd052053fda5253266fdbed37a5c0d1fea46714cfe985659c09"
+  },
+  "physical_data": {
+    "results/paper_a_revision/all-summary.csv": "3392b26eaf47dc16a79c90bb41b70cfbead48c71d3a6d4c5783f257dd1da430b",
+    "results/paper_a_revision/effective-config.json": "5e2a7cef2fa1047dbc1f14a04256b84a562e26fc202bc6e9fbd9fe1d5fb8e967",
+    "results/paper_a_revision/run-status.json": "ccfa17dce2d00d184d9642e9f546325048240bfef9d1beb55afb67da6e10e003",
+    "results/paper_a_revision/validation.json": "11f311b54d3e30047b5f49f540f10b43501e43e3a34b3e7ce058b0dbb8e7b5d0",
+    "results/paper_a_revision/threshold-refined.json": "bb7baf17b793c65f35e3509e8567a3b71a51fd53d48a3d64659401541665129d",
+    "results/paper_a_revision/segment-convergence/selection.json": "fd713f6d32f3f70610c00ee4bf501c71417f571e1348b5780569a57689af31ea",
+    "results/paper_a_revision/segment-convergence/selection-parent-a5315b94.json": "79172ed5bb16ddf1f86054277aca8235eded43c262fdd57d92048b727bda79d5",
+    "results/paper_a_revision/wp3/wp3-physical-library.csv": "400ab2b44e500700c2f31d0dab887bade5021bf33c7c09d20cea64bb061dc26b",
+    "results/paper_a_revision/wp3/wp3-library-summary.json": "5675a8ec2b8647acfedd660966bdf54db4edbf0bf7a5499274d60a6c8c1c9677",
+    "results/paper_a_revision/cost-sensitivity-1h/optima-and-parity-1h.json": "09566179e1c601605aaedbe875a86c04484b878296200deeaca4b9c5fb27aa67"
+  },
+  "segment_comparison": {
+    "selection": "results\\paper_a_revision\\segment-convergence\\selection.json",
+    "selection_sha256": "fd713f6d32f3f70610c00ee4bf501c71417f571e1348b5780569a57689af31ea",
+    "parent_selection_file": "results\\paper_a_revision\\segment-convergence\\selection-parent-a5315b94.json",
+    "parent_selection_sha256": "79172ed5bb16ddf1f86054277aca8235eded43c262fdd57d92048b727bda79d5",
+    "parent_baseline_fingerprint": "a5315b9412c1b18eb45ea8cd6324200c653651f80461aded64ccc574f4c53a0f"
+  },
+  "cost_artefacts": {
+    "five_level": {
+      "table": "results\\paper_a_revision\\cost-sensitivity\\cost-sensitivity-49.csv",
+      "table_sha256": "995485ecf5ec42f5f3740a9c47a409c894a85a96a9c636856ae0d85db9a50f95",
+      "provenance": "results\\paper_a_revision\\cost-sensitivity\\cost-provenance.json",
+      "provenance_sha256": "6c20a47ab5d3a19288849a676bf43ef815657691c9af2577b02a96eae2bbae71",
+      "model_fingerprint": "d994a0dfa59e077a8a18094f9459536097cddddf38dbdb09a661129382ce41f5",
+      "economic_identity_sha256": "bd4142644ebee4cc30726d93a32a5a46cc2fd269d34897436c182b34dcbcc223",
+      "producing_script": "scripts\\run_paper_a_cost_sensitivity.py",
+      "script_sha256": "8c8739e009cde1142b923919b0fc10582c44dda464761ec4dee5be9af6c5886d",
+      "inputs": {
+        "results/paper_a_revision/run-status.json": "ccfa17dce2d00d184d9642e9f546325048240bfef9d1beb55afb67da6e10e003",
+        "results/paper_a_revision/all-summary.csv": "3392b26eaf47dc16a79c90bb41b70cfbead48c71d3a6d4c5783f257dd1da430b"
+      }
+    },
+    "one_hour": {
+      "table": "results\\paper_a_revision\\cost-sensitivity-1h\\cost-sensitivity-1h-49.csv",
+      "table_sha256": "715f7817a5ecfa8b8cdb77ecba95e900411c4658f5babb577544401693167d84",
+      "provenance": "results\\paper_a_revision\\cost-sensitivity-1h\\cost-provenance.json",
+      "provenance_sha256": "034333aeefc7856051670dc8ce716b427f2967213520117014dab3cfd2288704",
+      "model_fingerprint": "d994a0dfa59e077a8a18094f9459536097cddddf38dbdb09a661129382ce41f5",
+      "economic_identity_sha256": "bd4142644ebee4cc30726d93a32a5a46cc2fd269d34897436c182b34dcbcc223",
+      "producing_script": "scripts\\run_paper_a_cost_sensitivity_1h.py",
+      "script_sha256": "da2ed135b5b63f6cf8687a4e92db64ce0ac06742ac49e955aa20ee601e960e12",
+      "inputs": {
+        "results/paper_a_revision/run-status.json": "ccfa17dce2d00d184d9642e9f546325048240bfef9d1beb55afb67da6e10e003",
+        "results/paper_a_revision/wp3/wp3-physical-library.csv": "400ab2b44e500700c2f31d0dab887bade5021bf33c7c09d20cea64bb061dc26b",
+        "results/paper_a_revision/wp3/wp3-library-summary.json": "5675a8ec2b8647acfedd660966bdf54db4edbf0bf7a5499274d60a6c8c1c9677"
+      }
+    }
+  },
+  "note": "Hashes only. A downstream artefact must be rebuilt when its listed upstream input changes; presence of a file is not evidence that it belongs to the current fingerprint."
+}

@@ -35,6 +35,7 @@ class HCEResult:
     h_inner: float
     q_conv_per_m: float = 0.0   # 玻璃管外对流热损 CHL (W/m)
     q_rad_per_m: float = 0.0    # 玻璃管外辐射热损 RHL (W/m)
+    residual_W_per_m: float = 0.0
 
 
 def _h_inner(T_htf_C, mdot, d_in, htf):
@@ -106,13 +107,17 @@ def hce_steady(T_htf_C, mdot, q_abs_per_m, T_amb_C, wind, geom: ReceiverGeom, ht
         return [f1, f2]
 
     guess = [T_htf + 20.0, T_amb + 30.0]
-    T_abs, T_glass = fsolve(residuals, guess, full_output=False)
+    solution, info, ier, message = fsolve(residuals, guess, full_output=True, xtol=1e-10)
+    T_abs, T_glass = solution
+    residual = max(abs(float(x)) for x in residuals(solution))
+    if not all(math.isfinite(float(x)) for x in solution) or residual > 1e-4:
+        raise RuntimeError(f'HCE balance did not converge: residual={residual:.6g} W/m; {message}')
     q_conv, q_rad = q_external_split(T_glass)
     q_loss = q_conv + q_rad
     q_use = q_abs_per_m - q_loss
     return HCEResult(q_loss_per_m=q_loss, q_useful_per_m=q_use,
                      T_abs_C=T_abs - 273.15, T_glass_C=T_glass - 273.15, h_inner=h_in,
-                     q_conv_per_m=q_conv, q_rad_per_m=q_rad)
+                     q_conv_per_m=q_conv, q_rad_per_m=q_rad, residual_W_per_m=residual)
 
 
 def eps_abs_PTR70(T_abs_C: float) -> float:

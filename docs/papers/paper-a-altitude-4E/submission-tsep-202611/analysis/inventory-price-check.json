@@ -1,0 +1,34 @@
+{
+  "direct_540_290": {
+    "dh_kJ_kg": 378.595,
+    "salt_kg_per_kWhth": 9.50884190229665,
+    "salt_CNY_per_kWhth": 38.98625179941626
+  },
+  "direct_500_290": {
+    "dh_kJ_kg": 317.29740000000004,
+    "salt_kg_per_kWhth": 11.345822562680942,
+    "salt_CNY_per_kWhth": 46.51787250699186
+  },
+  "indirect_375_305": {
+    "dh_kJ_kg": 105.10359999999999,
+    "salt_kg_per_kWhth": 34.2519190589095,
+    "salt_CNY_per_kWhth": 140.43286814152893
+  },
+  "inherited_cost_basis_CNY_per_kWhth": {
+    "direct": 155.0,
+    "indirect_total": 295.0
+  },
+  "salt_share_of_inherited": {
+    "direct_540": 0.25152420515752427,
+    "indirect": 0.47604362081874213
+  },
+  "ternary_500_170": {
+    "hours": 5,
+    "storage_kWhth": 4363.085314736249,
+    "salt_mass_t": 49.502791806836406,
+    "allowance_annual_cost_frac": 0.04916823973834972,
+    "allowable_extra_CAPEX_CNY": 365236.66626581724,
+    "allowable_salt_price_CNY_kg_if_all_extra_on_salt": 11.478102384427084,
+    "note": "TES inventory only; field/receiver HTF inventory is not in the inherited cost model"
+  }
+}

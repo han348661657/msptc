@@ -1,0 +1,84 @@
+{
+  "created_utc": "2026-10-13T07:09:03Z",
+  "model_fingerprint": "d994a0dfa59e077a8a18094f9459536097cddddf38dbdb09a661129382ce41f5",
+  "economic_identity_sha256": "bd4142644ebee4cc30726d93a32a5a46cc2fd269d34897436c182b34dcbcc223",
+  "economics_values": {
+    "economics": {
+      "field_cost_per_m2": 1200.0,
+      "storage_cost_per_kWhth": 155.0,
+      "oil_salt_hx_cost_per_kWhth": 140.0,
+      "powerblock_cost_per_MW": 7800000.0,
+      "opex_frac": 0.02,
+      "discount_rate": 0.08,
+      "lifetime_years": 30
+    },
+    "market": {
+      "peak_hours": [
+        10,
+        11,
+        12,
+        18,
+        19,
+        20
+      ],
+      "valley_hours": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        23
+      ],
+      "price_peak": 1.2,
+      "price_flat": 0.6,
+      "price_valley": 0.3
+    }
+  },
+  "script": "scripts\\run_paper_a_cost_sensitivity_1h.py",
+  "script_sha256": "da2ed135b5b63f6cf8687a4e92db64ce0ac06742ac49e955aa20ee601e960e12",
+  "inputs": {
+    "results/paper_a_revision/run-status.json": "ccfa17dce2d00d184d9642e9f546325048240bfef9d1beb55afb67da6e10e003",
+    "results/paper_a_revision/wp3/wp3-physical-library.csv": "400ab2b44e500700c2f31d0dab887bade5021bf33c7c09d20cea64bb061dc26b",
+    "results/paper_a_revision/wp3/wp3-library-summary.json": "5675a8ec2b8647acfedd660966bdf54db4edbf0bf7a5499274d60a6c8c1c9677"
+  },
+  "extra": {
+    "H_grid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "root_method": "brentq_annual_live",
+    "not_annual_refined_root": false,
+    "n_grid_rows": 98,
+    "n_roots_found": 61,
+    "grid_status_counts": {
+      "GRID_ROOT": 61,
+      "SALT_DOMINANT_IN_RANGE": 25,
+      "OIL_DOMINANT_IN_RANGE": 12
+    },
+    "refined_status_counts": {
+      "ROOT_FOUND": 61,
+      "NOT_REFINED": 37
+    },
+    "cost_multipliers": [
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0,
+      3.0
+    ]
+  }
+}

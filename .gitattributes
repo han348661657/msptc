@@ -1,0 +1,45 @@
+# 统一换行符：git 自动识别文本文件，仓库内以 LF 存储；
+# Windows 工作区检出为 CRLF，提交时归一化为 LF，消除 CRLF/LF 噪声。
+* text=auto
+
+# 显式标记二进制文件，避免被误当文本归一化损坏
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.pdf  binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.gz   binary
+*.zip  binary
+
+# Paper B：只跟踪作者确认后的正式里程碑 PDF；候选和工作 PDF 继续忽略
+docs/papers/paper-b-large-aperture-optics/05-投稿交付包/02-R1里程碑包/*.pdf filter=lfs diff=lfs merge=lfs -text
+docs/papers/paper-b-large-aperture-optics/05-投稿交付包/02-R1里程碑包/**/*.pdf filter=lfs diff=lfs merge=lfs -text
+
+# Paper A 依赖清单和模型指纹按当前 LF 字节记录。这些路径检出保持 LF，
+# 否则 Windows 的 CRLF 会在内容未改时让 --check 失败。
+config/default.json text eol=lf
+msptc/**/*.py text eol=lf
+scripts/run_paper_a_revision.py text eol=lf
+scripts/run_system_annual.py text eol=lf
+scripts/paper_a_grids.py text eol=lf
+scripts/paper_a_dependencies.py text eol=lf
+scripts/refine_paper_a_threshold.py text eol=lf
+scripts/run_paper_a_segment_convergence.py text eol=lf
+scripts/run_paper_a_storage_hour_refine.py text eol=lf
+scripts/run_paper_a_wp3_library.py text eol=lf
+scripts/run_paper_a_cost_sensitivity.py text eol=lf
+scripts/run_paper_a_cost_sensitivity_1h.py text eol=lf
+scripts/report_paper_a_wp3.py text eol=lf
+scripts/paper_a_cost_figures.py text eol=lf
+scripts/validate_paper_a_revision.py text eol=lf
+scripts/build_paper_a_revision.py text eol=lf
+results/paper_a_revision/wp3/wp3-physical-library.csv text eol=lf
+results/paper_a_revision/wp3/wp3-library-summary.json text eol=lf
+# 指纹读到的是这份文件的混合换行，不能再做文本归一化。
+msptc/optics/soltrace.py -text -eol
+
+# Preserve byte-level provenance hashes in the published Paper A results.
+results/paper_a_revision/** -text
