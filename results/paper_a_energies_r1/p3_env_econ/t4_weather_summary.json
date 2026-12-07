@@ -1,0 +1,216 @@
+{
+  "d1_basis": {
+    "recycle_charge_return_oil": true,
+    "header": {
+      "length_m": 60.0,
+      "U_W_mK": 0.4,
+      "inventory_m3": 3.0
+    },
+    "c_P_central_CNY_kWth": 220.0,
+    "guard_K": 12.0
+  },
+  "tmy_ref_dni_kWh_m2": 1898.17712,
+  "mean_24yr_nasa_dni_kWh_m2": 1904.6047637499998,
+  "dni_scale_factor_1898_2": 0.9966372216052902,
+  "tmy_ref_result": {
+    "parity_T_min_net_C": 225.79577732440984,
+    "parity_T_g_net_C": 237.79577732440984,
+    "parity_T_min_export_C": 225.1668773421554,
+    "parity_T_g_export_C": 237.1668773421554,
+    "status_export": "ROOT_FOUND",
+    "oil_opt_hours_net": 3,
+    "salt_opt_hours_at_parity_net": 6
+  },
+  "scaled_24yr_stats": {
+    "T_min_net_C": {
+      "n_roots": 19,
+      "n_total": 24,
+      "min": 182.32655302160083,
+      "P10": 190.8673880313342,
+      "P25": 193.15794504877647,
+      "P50": 207.67240683745337,
+      "P75": 212.9408866118826,
+      "P90": 219.7483855501884,
+      "max": 237.7017820747874,
+      "mean": 205.28940714619233,
+      "std": 14.226259660967113
+    },
+    "T_g_net_C": {
+      "n_roots": 19,
+      "n_total": 24,
+      "min": 194.32655302160083,
+      "P10": 202.8673880313342,
+      "P25": 205.15794504877647,
+      "P50": 219.67240683745337,
+      "P75": 224.9408866118826,
+      "P90": 231.7483855501884,
+      "max": 249.7017820747874,
+      "mean": 217.28940714619233,
+      "std": 14.226259660967113
+    },
+    "T_min_export_C": {
+      "n_roots": 19,
+      "n_total": 24,
+      "min": 187.04764934673213,
+      "P10": 188.93775279571219,
+      "P25": 194.59502906899473,
+      "P50": 208.0902737840122,
+      "P75": 212.07425397273767,
+      "P90": 218.35198547087592,
+      "max": 234.47569328061834,
+      "mean": 205.76693720514663,
+      "std": 12.942449478371879
+    },
+    "T_g_export_C": {
+      "n_roots": 19,
+      "n_total": 24,
+      "min": 199.04764934673213,
+      "P10": 200.93775279571219,
+      "P25": 206.59502906899473,
+      "P50": 220.0902737840122,
+      "P75": 224.07425397273767,
+      "P90": 230.35198547087592,
+      "max": 246.47569328061834,
+      "mean": 217.76693720514666,
+      "std": 12.94244947837188
+    },
+    "T_min_net_cP440_C": {
+      "n_roots": 19,
+      "n_total": 24,
+      "min": 182.71680182081963,
+      "P10": 191.2815462597141,
+      "P25": 193.55320924213947,
+      "P50": 208.03499184014953,
+      "P75": 213.30766142719398,
+      "P90": 220.10653312063357,
+      "max": 238.2477455655764,
+      "mean": 205.67150096631252,
+      "std": 14.23345492829855
+    },
+    "T_min_net_cP880_C": {
+      "n_roots": 19,
+      "n_total": 24,
+      "min": 183.4922280276537,
+      "P10": 192.06628877331045,
+      "P25": 194.34176729669852,
+      "P50": 208.75343431926805,
+      "P75": 214.03879662011434,
+      "P90": 220.8214910593594,
+      "max": 238.91328807810072,
+      "mean": 206.40947720606974,
+      "std": 14.195088997776027
+    },
+    "status_counts_net": {
+      "ROOT_FOUND": 19,
+      "SALT_ALWAYS_CHEAPER": 5
+    },
+    "status_counts_export": {
+      "ROOT_FOUND": 19,
+      "SALT_ALWAYS_CHEAPER": 5
+    }
+  },
+  "notable_years_scaled": {
+    "coldest_mean_year": {
+      "year": 2012,
+      "annual_dni_used_kWh_m2": 1748.8818842118683,
+      "t_mean_C": 5.827646118721462,
+      "t_min_C": -19.05,
+      "hours_below_0C": 3016,
+      "parity_T_min_net_C": 198.73103224682123,
+      "parity_T_g_net_C": 210.73103224682123,
+      "parity_T_min_export_C": 202.56161318224872,
+      "parity_T_g_export_C": 214.56161318224872,
+      "status_export": "ROOT_FOUND"
+    },
+    "coldest_hour_year": {
+      "year": 2023,
+      "annual_dni_used_kWh_m2": 1869.3577834888479,
+      "t_mean_C": 7.361772831050228,
+      "t_min_C": -21.19,
+      "hours_below_0C": 2575,
+      "parity_T_min_net_C": 212.83537131199236,
+      "parity_T_g_net_C": 224.83537131199236,
+      "parity_T_min_export_C": 211.972026870989,
+      "parity_T_g_export_C": 223.972026870989,
+      "status_export": "ROOT_FOUND"
+    },
+    "most_subzero_hours_year": {
+      "year": 2012,
+      "annual_dni_used_kWh_m2": 1748.8818842118683,
+      "t_mean_C": 5.827646118721462,
+      "t_min_C": -19.05,
+      "hours_below_0C": 3016,
+      "parity_T_min_net_C": 198.73103224682123,
+      "parity_T_g_net_C": 210.73103224682123,
+      "parity_T_min_export_C": 202.56161318224872,
+      "parity_T_g_export_C": 214.56161318224872,
+      "status_export": "ROOT_FOUND"
+    },
+    "lowest_dni_year": {
+      "year": 2019,
+      "annual_dni_used_kWh_m2": 1675.8897587546792,
+      "t_mean_C": 6.866788812785389,
+      "t_min_C": -17.21,
+      "hours_below_0C": 2744,
+      "parity_T_min_net_C": 182.32655302160083,
+      "parity_T_g_net_C": 194.32655302160083,
+      "parity_T_min_export_C": 187.04764934673213,
+      "parity_T_g_export_C": 199.04764934673213,
+      "status_export": "ROOT_FOUND"
+    },
+    "highest_dni_year": {
+      "year": 2001,
+      "annual_dni_used_kWh_m2": 2283.9129326671045,
+      "t_mean_C": 6.496979452054794,
+      "t_min_C": -15.15,
+      "hours_below_0C": 2865,
+      "parity_T_min_net_C": null,
+      "parity_T_g_net_C": null,
+      "parity_T_min_export_C": null,
+      "parity_T_g_export_C": null,
+      "status_export": "SALT_ALWAYS_CHEAPER"
+    }
+  },
+  "unscaled_vs_scaled_check": [
+    {
+      "year": 2001,
+      "scaled_status_net": "SALT_ALWAYS_CHEAPER",
+      "unscaled_status_net": "SALT_ALWAYS_CHEAPER",
+      "scaled_T_min_net_C": null,
+      "unscaled_T_min_net_C": null,
+      "diff_K": null,
+      "scaled_T_min_export_C": null,
+      "unscaled_T_min_export_C": null
+    },
+    {
+      "year": 2012,
+      "scaled_status_net": "ROOT_FOUND",
+      "unscaled_status_net": "ROOT_FOUND",
+      "scaled_T_min_net_C": 198.73103224682123,
+      "unscaled_T_min_net_C": 200.01719144720553,
+      "diff_K": 1.2861592003843043,
+      "scaled_T_min_export_C": 202.56161318224872,
+      "unscaled_T_min_export_C": 203.7496428719165
+    },
+    {
+      "year": 2019,
+      "scaled_status_net": "ROOT_FOUND",
+      "unscaled_status_net": "ROOT_FOUND",
+      "scaled_T_min_net_C": 182.32655302160083,
+      "unscaled_T_min_net_C": 183.58778835783508,
+      "diff_K": 1.2612353362342503,
+      "scaled_T_min_export_C": 187.04764934673213,
+      "unscaled_T_min_export_C": 188.22266605763423
+    },
+    {
+      "year": 2023,
+      "scaled_status_net": "ROOT_FOUND",
+      "unscaled_status_net": "ROOT_FOUND",
+      "scaled_T_min_net_C": 212.83537131199236,
+      "unscaled_T_min_net_C": 214.10935216469971,
+      "diff_K": 1.2739808527073535,
+      "scaled_T_min_export_C": 211.972026870989,
+      "unscaled_T_min_export_C": 213.20268881375475
+    }
+  ]
+}

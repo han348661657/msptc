@@ -1,0 +1,11 @@
+{
+  "salt_6h_238_net_MWh_8seg": 878.846351936083,
+  "salt_6h_238_net_MWh_16seg": 879.5237491855125,
+  "salt_net_rel_diff_pct": -0.07701864219776207,
+  "oil_3h_net_MWh_8seg": 955.4422855367304,
+  "oil_3h_net_MWh_16seg": 955.4467996819924,
+  "oil_net_rel_diff_pct": -0.0004724643238605288,
+  "parity_T_min_net_8seg_C": 199.21797504002873,
+  "parity_T_min_net_16seg_C": 199.66078973673154,
+  "parity_shift_8_vs_16_K": -0.44281469670281126
+}

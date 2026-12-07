@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+data/CHN_QH_GEERMU_TMY3.csv
+data/nasa_power/raw/
+results/paper_a_energies_r1/cache/
+results/paper_a_energies_r1/p3_core/_cells/
+results/paper_a_energies_r1/p3_core/t1_drain_selected_days.csv
+results/paper_a_energies_r1/p3_plant/_cells/
+results/paper_a_energies_r1/p3_env_econ/_raw_years/
+results/paper_a_energies_r1/p3_env_econ/_raw_variants/
+results/paper_a_energies_r1/p3_validation_lit/golmud_sam.csv
+run-example-2015/

@@ -1,0 +1,12 @@
+model,case,fluid,tshours,SM,aperture_m2,sf_out_kWhth_m2,gross_kWhe_m2,net_kWhe_m2,field_fp_kWh_m2,field_fp_kWh_m,tes_fp_kWh_m2,neg_gen_hours
+msptc,msptc_salt_6h_inherited_steady,solar_salt,6,2.5,3462.0,876.93,362.78,264.1,59.64,344.14,2.76,
+msptc,msptc_salt_6h_inherited_inertia,solar_salt,6,2.5,3462.0,876.93,359.21,267.83,52.69,304.02,2.77,
+msptc,msptc_salt_6h_d1_steady,solar_salt,6,2.5,3462.0,876.93,362.78,254.05,69.69,402.13,2.76,
+msptc,msptc_salt_6h_d1_inertia,solar_salt,6,2.5,3462.0,876.93,355.15,262.28,54.58,314.9,2.78,
+msptc,msptc_oil_3h_inherited_steady,therminol_vp1,3,2.5,3462.0,986.62,305.12,270.41,1.63,9.43,2.56,
+msptc,msptc_oil_3h_d1_steady,therminol_vp1,3,2.5,3462.0,985.35,312.08,275.98,2.36,13.65,2.53,
+PySAM.TroughPhysical,pysam_salt_6h_isolated,solar_salt,6.0,2.502,443136.0,739.95,336.92,262.81,43.25,249.55,0.0,4810
+PySAM.TroughPhysical,pysam_salt_6h_plant,solar_salt,6.0,2.5,477756.0,687.82,315.3,222.21,68.25,393.78,0.0,5075
+PySAM.TroughPhysical,pysam_oil_3h_isolated,therminol_vp1,3.0,2.509,529686.0,607.65,229.2,201.56,0.0,0.0,0.0,5499
+PySAM.TroughPhysical,pysam_oil_3h_sam_htr,therminol_vp1,3.0,2.509,529686.0,609.91,235.67,192.74,0.0,0.0,15.58,5610
+PySAM.TroughPhysical,pysam_oil_3h_plant,therminol_vp1,3.0,2.508,571230.0,618.85,238.71,213.21,0.0,0.0,0.0,5532

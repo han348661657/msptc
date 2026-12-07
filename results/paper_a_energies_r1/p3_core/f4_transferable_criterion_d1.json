@@ -1,0 +1,65 @@
+{
+  "c_P_lit_CNY_kWth": 220.0,
+  "cases": {
+    "d1_lit": {
+      "c_P_CNY_kWth": 220.0,
+      "parity_T_min_C": 225.79577732441766,
+      "parity_T_g_C": 237.79577732441766,
+      "salt_opt_hours_at_parity": 6,
+      "LCOE_oil_opt_CNY_MWh": 538.463374747407,
+      "E_s0_6h_MWh": 1120.800360434822,
+      "LCOE_s0_6h_CNY_MWh": 433.8422010798356,
+      "E_FP_star_predicted_6h_MWh": 217.76680579386573,
+      "E_FP_star_predicted_optH_MWh": 217.76680579386573,
+      "actual_receiver_plus_header_heat_at_parity_MWh": 217.76619091107992,
+      "actual_total_heat_at_parity_MWh": 227.30457176364757,
+      "baseline_238C_receiver_plus_header_heat_MWh": 241.2766112493001,
+      "ratio_E_FP_star_to_238C": 0.9025607773016061
+    },
+    "cP_280": {
+      "c_P_CNY_kWth": 280.0,
+      "parity_T_min_C": 230.95768435948824,
+      "parity_T_g_C": 242.95768435948824,
+      "salt_opt_hours_at_parity": 6,
+      "LCOE_oil_opt_CNY_MWh": 544.3238602358315,
+      "E_s0_6h_MWh": 1120.800360434822,
+      "LCOE_s0_6h_CNY_MWh": 433.8422010798356,
+      "E_FP_star_predicted_6h_MWh": 227.48935413161604,
+      "E_FP_star_predicted_optH_MWh": 227.48935413161604,
+      "actual_receiver_plus_header_heat_at_parity_MWh": 227.48918909847933,
+      "actual_total_heat_at_parity_MWh": 237.02756995104704,
+      "baseline_238C_receiver_plus_header_heat_MWh": 241.2766112493001,
+      "ratio_E_FP_star_to_238C": 0.942857050891525
+    },
+    "cP_440": {
+      "c_P_CNY_kWth": 440.0,
+      "parity_T_min_C": 231.18895896051737,
+      "parity_T_g_C": 243.18895896051737,
+      "salt_opt_hours_at_parity": 6,
+      "LCOE_oil_opt_CNY_MWh": 544.5947245088443,
+      "E_s0_6h_MWh": 1120.800360434822,
+      "LCOE_s0_6h_CNY_MWh": 433.8422010798356,
+      "E_FP_star_predicted_6h_MWh": 227.93365890617076,
+      "E_FP_star_predicted_optH_MWh": 227.93365890617076,
+      "actual_receiver_plus_header_heat_at_parity_MWh": 227.933024459602,
+      "actual_total_heat_at_parity_MWh": 237.47140531216965,
+      "baseline_238C_receiver_plus_header_heat_MWh": 241.2766112493001,
+      "ratio_E_FP_star_to_238C": 0.9446985255883644
+    },
+    "cP_880": {
+      "c_P_CNY_kWth": 880.0,
+      "parity_T_min_C": 231.82373602003372,
+      "parity_T_g_C": 243.82373602003372,
+      "salt_opt_hours_at_parity": 6,
+      "LCOE_oil_opt_CNY_MWh": 545.3396012596293,
+      "E_s0_6h_MWh": 1120.800360434822,
+      "LCOE_s0_6h_CNY_MWh": 433.8422010798356,
+      "E_FP_star_predicted_6h_MWh": 229.1532212595788,
+      "E_FP_star_predicted_optH_MWh": 229.1532212595788,
+      "actual_receiver_plus_header_heat_at_parity_MWh": 229.1526209949474,
+      "actual_total_heat_at_parity_MWh": 238.69100184751508,
+      "baseline_238C_receiver_plus_header_heat_MWh": 241.2766112493001,
+      "ratio_E_FP_star_to_238C": 0.9497531487741481
+    }
+  }
+}

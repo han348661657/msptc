@@ -1,0 +1,485 @@
+{
+  "cost_basis": "350 MW v2",
+  "elapsed_s": 699.23,
+  "msptc_cases": {
+    "ref_577_70": {
+      "area_m2": 3461.9999999999995,
+      "length_m": 600.0,
+      "header": {
+        "length_m": 60.0,
+        "U_W_mK": 0.4,
+        "inventory_m3": 3.0
+      },
+      "salt_6h_lcoe_net": 552.8565839519624,
+      "salt_6h_lcoe_exp": 550.285733401968,
+      "salt_6h_fp_MWh": 241.27661124930006,
+      "salt_6h_fp_kWh_m2": 69.69283976005202,
+      "salt_6h_net_MWh": 879.5237491855125,
+      "salt_6h_net_kWh_m2": 254.0507652182301,
+      "salt_238_best_net_h": 6,
+      "salt_238_best_lcoe_net": 552.8565839519624,
+      "salt_238_best_exp_h": 6,
+      "salt_238_best_lcoe_exp": 550.285733401968,
+      "parity": {
+        "symmetric": {
+          "net": {
+            "status": "ROOT_FOUND",
+            "Tmin_C": 225.79582338115915,
+            "Tg_C": 237.79582338115915,
+            "oil_best_lcoe": 538.4633746441198,
+            "salt_best238_pct_vs_oil": 2.673015470616802,
+            "salt_6h_238_pct_vs_oil": 2.673015470616802
+          },
+          "exp": {
+            "status": "ROOT_FOUND",
+            "Tmin_C": 225.1681237677827,
+            "Tg_C": 237.1681237677827,
+            "oil_best_lcoe": 538.1228297950295,
+            "salt_best238_pct_vs_oil": 2.2602467194285936,
+            "salt_6h_238_pct_vs_oil": 2.2602467194285936
+          }
+        }
+      },
+      "oil_matched": {
+        "area_m2": 3461.9999999999995,
+        "best_h_net": 3,
+        "best_lcoe_net": 538.4633746441198,
+        "best_h_exp": 3,
+        "best_lcoe_exp": 538.1228297950295,
+        "3h_fp_MWh": 8.187394409016013
+      }
+    },
+    "ap86_80_matched_opt": {
+      "area_m2": 6295.2,
+      "length_m": 732.0,
+      "header": {
+        "length_m": 60.0,
+        "U_W_mK": 0.4,
+        "inventory_m3": 3.0
+      },
+      "salt_6h_lcoe_net": 482.0243976808451,
+      "salt_6h_lcoe_exp": 488.42421471816783,
+      "salt_6h_fp_MWh": 307.6058622625309,
+      "salt_6h_fp_kWh_m2": 48.8635567198073,
+      "salt_6h_net_MWh": 1846.3630050190825,
+      "salt_6h_net_kWh_m2": 293.2969572085212,
+      "salt_238_best_net_h": 6,
+      "salt_238_best_lcoe_net": 482.0243976808451,
+      "salt_238_best_exp_h": 6,
+      "salt_238_best_lcoe_exp": 488.42421471816783,
+      "parity": {
+        "symmetric": {
+          "net": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 526.2057616151375,
+            "salt_best238_pct_vs_oil": -8.396214400747336,
+            "salt_6h_238_pct_vs_oil": -8.396214400747336
+          },
+          "exp": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 525.9875629969182,
+            "salt_best238_pct_vs_oil": -7.141489822444802,
+            "salt_6h_238_pct_vs_oil": -7.141489822444802
+          }
+        },
+        "asymmetric_vs_577_oil": {
+          "net": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 538.4633746441198,
+            "salt_best238_pct_vs_oil": -10.481488550744277,
+            "salt_6h_238_pct_vs_oil": -10.481488550744277
+          },
+          "exp": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 538.1228297950295,
+            "salt_best238_pct_vs_oil": -9.235552242931567,
+            "salt_6h_238_pct_vs_oil": -9.235552242931567
+          }
+        }
+      },
+      "oil_matched": {
+        "area_m2": 6295.2,
+        "best_h_net": 3,
+        "best_lcoe_net": 526.2057616151375,
+        "best_h_exp": 3,
+        "best_lcoe_exp": 525.9875629969182,
+        "3h_fp_MWh": 10.250371375758059
+      }
+    },
+    "ap86_80_matched_opt_const_hdr": {
+      "area_m2": 6295.2,
+      "length_m": 732.0,
+      "header": {
+        "length_m": 109.10225303292894,
+        "U_W_mK": 0.4,
+        "inventory_m3": 5.455112651646447
+      },
+      "salt_6h_lcoe_net": 489.29415015115666,
+      "salt_6h_lcoe_exp": 495.19453410271706,
+      "salt_6h_fp_MWh": 335.0384445091846,
+      "salt_6h_fp_kWh_m2": 53.221255005271416,
+      "salt_6h_net_MWh": 1818.9304227724263,
+      "salt_6h_net_kWh_m2": 288.9392589230566,
+      "salt_238_best_net_h": 6,
+      "salt_238_best_lcoe_net": 489.29415015115666,
+      "salt_238_best_exp_h": 6,
+      "salt_238_best_lcoe_exp": 495.19453410271706,
+      "parity": {
+        "symmetric": {
+          "net": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 526.8065018758085,
+            "salt_best238_pct_vs_oil": -7.1207078103783905,
+            "salt_6h_238_pct_vs_oil": -7.1207078103783905
+          },
+          "exp": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 526.5529567065449,
+            "salt_best238_pct_vs_oil": -5.955416678308456,
+            "salt_6h_238_pct_vs_oil": -5.955416678308456
+          }
+        },
+        "asymmetric_vs_577_oil": {
+          "net": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 538.4633746441198,
+            "salt_best238_pct_vs_oil": -9.131396267287439,
+            "salt_6h_238_pct_vs_oil": -9.131396267287439
+          },
+          "exp": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 538.1228297950295,
+            "salt_best238_pct_vs_oil": -7.9774158083320446,
+            "salt_6h_238_pct_vs_oil": -7.9774158083320446
+          }
+        }
+      },
+      "oil_matched": {
+        "area_m2": 6295.2,
+        "best_h_net": 3,
+        "best_lcoe_net": 526.8065018758085,
+        "best_h_exp": 3,
+        "best_lcoe_exp": 526.5529567065449,
+        "3h_fp_MWh": 12.284287903070242
+      }
+    },
+    "ap86_90_matched_opt": {
+      "area_m2": 6295.2,
+      "length_m": 732.0,
+      "header": {
+        "length_m": 60.0,
+        "U_W_mK": 0.4,
+        "inventory_m3": 3.0
+      },
+      "salt_6h_lcoe_net": 502.68954280252734,
+      "salt_6h_lcoe_exp": 507.3718053638738,
+      "salt_6h_fp_MWh": 342.14052337780083,
+      "salt_6h_fp_kWh_m2": 54.34942867229013,
+      "salt_6h_net_MWh": 1765.622927241624,
+      "salt_6h_net_kWh_m2": 280.47129991765536,
+      "salt_238_best_net_h": 6,
+      "salt_238_best_lcoe_net": 502.68954280252734,
+      "salt_238_best_exp_h": 6,
+      "salt_238_best_lcoe_exp": 507.3718053638738,
+      "parity": {
+        "symmetric": {
+          "net": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 530.4257741388317,
+            "salt_best238_pct_vs_oil": -5.22905045127855,
+            "salt_6h_238_pct_vs_oil": -5.22905045127855
+          },
+          "exp": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 530.1674953899285,
+            "salt_best238_pct_vs_oil": -4.299714755105621,
+            "salt_6h_238_pct_vs_oil": -4.299714755105621
+          }
+        },
+        "asymmetric_vs_577_oil": {
+          "net": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 538.4633746441198,
+            "salt_best238_pct_vs_oil": -6.643688972390372,
+            "salt_6h_238_pct_vs_oil": -6.643688972390372
+          },
+          "exp": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 538.1228297950295,
+            "salt_best238_pct_vs_oil": -5.7144991307781385,
+            "salt_6h_238_pct_vs_oil": -5.7144991307781385
+          }
+        }
+      },
+      "oil_matched": {
+        "area_m2": 6295.2,
+        "best_h_net": 3,
+        "best_lcoe_net": 530.4257741388317,
+        "best_h_exp": 3,
+        "best_lcoe_exp": 530.1674953899285,
+        "3h_fp_MWh": 11.272109860920795
+      }
+    },
+    "ap86_80_comm_opt": {
+      "area_m2": 6295.2,
+      "length_m": 732.0,
+      "header": {
+        "length_m": 60.0,
+        "U_W_mK": 0.4,
+        "inventory_m3": 3.0
+      },
+      "salt_6h_lcoe_net": 456.0768494513896,
+      "salt_6h_lcoe_exp": 465.0178645110053,
+      "salt_6h_fp_MWh": 305.841439250261,
+      "salt_6h_fp_kWh_m2": 48.58327602780865,
+      "salt_6h_net_MWh": 1988.562751570071,
+      "salt_6h_net_kWh_m2": 315.885555910864,
+      "salt_238_best_net_h": 6,
+      "salt_238_best_lcoe_net": 456.0768494513896,
+      "salt_238_best_exp_h": 6,
+      "salt_238_best_lcoe_exp": 465.0178645110053,
+      "parity": {
+        "symmetric": {
+          "net": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 506.41090942750463,
+            "salt_best238_pct_vs_oil": -9.939371178440348,
+            "salt_6h_238_pct_vs_oil": -9.939371178440348
+          },
+          "exp": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 506.4191099363103,
+            "salt_best238_pct_vs_oil": -8.175292877575613,
+            "salt_6h_238_pct_vs_oil": -8.175292877575613
+          }
+        },
+        "asymmetric_vs_577_oil": {
+          "net": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 538.4633746441198,
+            "salt_best238_pct_vs_oil": -15.300302503801843,
+            "salt_6h_238_pct_vs_oil": -15.300302503801843
+          },
+          "exp": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 538.1228297950295,
+            "salt_best238_pct_vs_oil": -13.585181902033373,
+            "salt_6h_238_pct_vs_oil": -13.585181902033373
+          }
+        }
+      },
+      "oil_matched": {
+        "area_m2": 6295.2,
+        "best_h_net": 3,
+        "best_lcoe_net": 506.41090942750463,
+        "best_h_exp": 3,
+        "best_lcoe_exp": 506.4191099363103,
+        "3h_fp_MWh": 10.225275292779257
+      }
+    },
+    "ap86_90_comm_opt": {
+      "area_m2": 6295.2,
+      "length_m": 732.0,
+      "header": {
+        "length_m": 60.0,
+        "U_W_mK": 0.4,
+        "inventory_m3": 3.0
+      },
+      "salt_6h_lcoe_net": 467.03760388459773,
+      "salt_6h_lcoe_exp": 475.91824851247947,
+      "salt_6h_fp_MWh": 339.66876867094504,
+      "salt_6h_fp_kWh_m2": 53.95678750015012,
+      "salt_6h_net_MWh": 1946.6729072168355,
+      "salt_6h_net_kWh_m2": 309.23130436155094,
+      "salt_238_best_net_h": 6,
+      "salt_238_best_lcoe_net": 467.03760388459773,
+      "salt_238_best_exp_h": 6,
+      "salt_238_best_lcoe_exp": 475.91824851247947,
+      "parity": {
+        "symmetric": {
+          "net": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 504.6554821629548,
+            "salt_best238_pct_vs_oil": -7.454170143387073,
+            "salt_6h_238_pct_vs_oil": -7.454170143387073
+          },
+          "exp": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 504.9555208549234,
+            "salt_best238_pct_vs_oil": -5.750461405646556,
+            "salt_6h_238_pct_vs_oil": -5.750461405646556
+          }
+        },
+        "asymmetric_vs_577_oil": {
+          "net": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 538.4633746441198,
+            "salt_best238_pct_vs_oil": -13.26474076472307,
+            "salt_6h_238_pct_vs_oil": -13.26474076472307
+          },
+          "exp": {
+            "status": "SALT_ALWAYS_CHEAPER",
+            "Tmin_C": null,
+            "Tg_C": null,
+            "oil_best_lcoe": 538.1228297950295,
+            "salt_best238_pct_vs_oil": -11.559550689615538,
+            "salt_6h_238_pct_vs_oil": -11.559550689615538
+          }
+        }
+      },
+      "oil_matched": {
+        "area_m2": 6295.2,
+        "best_h_net": 0,
+        "best_lcoe_net": 504.6554821629548,
+        "best_h_exp": 0,
+        "best_lcoe_exp": 504.9555208549234,
+        "3h_fp_MWh": 11.238275701659552
+      }
+    }
+  },
+  "pysam_350mw": {
+    "pysam_577_70_4sca_matched": {
+      "label": "pysam_577_70_4sca_matched",
+      "W_aperture_m": 5.77,
+      "D3_mm": 70.0,
+      "n_sca": 4,
+      "L_sca_m": 150.0,
+      "A_sca_m2": 865.5,
+      "nLoops": 896,
+      "SM_actual": 2.501578211617729,
+      "total_aperture_m2": 3101952.0,
+      "net_kWhe_m2": 253.1124235125519,
+      "field_fp_kWh_m2": 53.133008496903656,
+      "rec_loss_kWh_m2": 259.9271462957065,
+      "pipe_loss_kWh_m2": 4.7426223418917575
+    },
+    "pysam_860_80_4sca_matched": {
+      "label": "pysam_860_80_4sca_matched",
+      "W_aperture_m": 8.6,
+      "D3_mm": 80.0,
+      "n_sca": 4,
+      "L_sca_m": 183.0,
+      "A_sca_m2": 1492.5,
+      "nLoops": 516,
+      "SM_actual": 2.502608139990347,
+      "total_aperture_m2": 3080520.0,
+      "net_kWhe_m2": 296.3703927564743,
+      "field_fp_kWh_m2": 29.75922012523099,
+      "rec_loss_kWh_m2": 203.5995765676508,
+      "pipe_loss_kWh_m2": 4.507546431874439
+    },
+    "pysam_860_80_6sca_matched": {
+      "label": "pysam_860_80_6sca_matched",
+      "W_aperture_m": 8.6,
+      "D3_mm": 80.0,
+      "n_sca": 6,
+      "L_sca_m": 183.0,
+      "A_sca_m2": 1492.5,
+      "nLoops": 343,
+      "SM_actual": 2.5048044204075834,
+      "total_aperture_m2": 3071565.0,
+      "net_kWhe_m2": 300.241214275846,
+      "field_fp_kWh_m2": 31.058977881886264,
+      "rec_loss_kWh_m2": 202.60255996410055,
+      "pipe_loss_kWh_m2": 3.5999096428262978
+    },
+    "pysam_860_90_4sca_matched": {
+      "label": "pysam_860_90_4sca_matched",
+      "W_aperture_m": 8.6,
+      "D3_mm": 90.0,
+      "n_sca": 4,
+      "L_sca_m": 183.0,
+      "A_sca_m2": 1492.5,
+      "nLoops": 518,
+      "SM_actual": 2.5027724368206967,
+      "total_aperture_m2": 3092460.0,
+      "net_kWhe_m2": 283.264687045026,
+      "field_fp_kWh_m2": 35.20664247685901,
+      "rec_loss_kWh_m2": 226.52891457815048,
+      "pipe_loss_kWh_m2": 4.511042195979077
+    },
+    "pysam_860_80_4sca_comm": {
+      "label": "pysam_860_80_4sca_comm",
+      "W_aperture_m": 8.6,
+      "D3_mm": 80.0,
+      "n_sca": 4,
+      "L_sca_m": 183.0,
+      "A_sca_m2": 1492.5,
+      "nLoops": 524,
+      "SM_actual": 2.502258825203069,
+      "total_aperture_m2": 3128280.0,
+      "net_kWhe_m2": 290.50545979709705,
+      "field_fp_kWh_m2": 30.07318811349701,
+      "rec_loss_kWh_m2": 203.1167910610344,
+      "pipe_loss_kWh_m2": 4.499017286874506
+    },
+    "pysam_860_80_6sca_comm": {
+      "label": "pysam_860_80_6sca_comm",
+      "W_aperture_m": 8.6,
+      "D3_mm": 80.0,
+      "n_sca": 6,
+      "L_sca_m": 183.0,
+      "A_sca_m2": 1492.5,
+      "nLoops": 350,
+      "SM_actual": 2.5070341283046007,
+      "total_aperture_m2": 3134250.0,
+      "net_kWhe_m2": 287.98222752418985,
+      "field_fp_kWh_m2": 32.876018248305954,
+      "rec_loss_kWh_m2": 210.1767315396255,
+      "pipe_loss_kWh_m2": 3.6528849248311825
+    },
+    "pysam_860_90_4sca_comm": {
+      "label": "pysam_860_90_4sca_comm",
+      "W_aperture_m": 8.6,
+      "D3_mm": 90.0,
+      "n_sca": 4,
+      "L_sca_m": 183.0,
+      "A_sca_m2": 1492.5,
+      "nLoops": 518,
+      "SM_actual": 2.5015099379010297,
+      "total_aperture_m2": 3092460.0,
+      "net_kWhe_m2": 283.10438836132647,
+      "field_fp_kWh_m2": 35.20091123581416,
+      "rec_loss_kWh_m2": 226.51413807028538,
+      "pipe_loss_kWh_m2": 4.510897772950452
+    }
+  }
+}

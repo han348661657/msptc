@@ -1,0 +1,91 @@
+{
+  "print_width_cm": 13.5,
+  "print_width_in": 5.31496062992126,
+  "png_dpi": 200,
+  "figures": [
+    {
+      "figure": "Figure_1",
+      "pdf_path": "docs/papers/paper-a-altitude-4E/revision-energies-20261125/current/Figure_1.pdf",
+      "png_path": "results/paper_a_energies_r1/p4_figures/Figure_1.png",
+      "pdf_sha256": "cfaf0fc33d3316224405710d9ebd576c343a08b219508b1172f323d3564bebbf",
+      "png_sha256": "68286417056f2a80a085967eb11167c6a66067580b48148ec3d80f86425f51ca"
+    },
+    {
+      "figure": "Figure_2",
+      "pdf_path": "docs/papers/paper-a-altitude-4E/revision-energies-20261125/current/Figure_2.pdf",
+      "png_path": "results/paper_a_energies_r1/p4_figures/Figure_2.png",
+      "pdf_sha256": "2bf676935ef4408526892e700ea8c5a45b409e95045b74904ca34ebc60f6f619",
+      "png_sha256": "7b582ddc1a729ba5dae8622c9e41e7955568c773bfe7de2dde606b254ba45bdd"
+    },
+    {
+      "figure": "Figure_3",
+      "pdf_path": "docs/papers/paper-a-altitude-4E/revision-energies-20261125/current/Figure_3.pdf",
+      "png_path": "results/paper_a_energies_r1/p4_figures/Figure_3.png",
+      "pdf_sha256": "ebf294f88ec64741c823022d3e66ea31d6e2bc2926cf07d828e1a1be01388aec",
+      "png_sha256": "73d0bc8fb68f28686c981e6bbeb81f53f306a24f02f58f4e15d3e068e7e3a1d3"
+    },
+    {
+      "figure": "Figure_S1",
+      "pdf_path": "docs/papers/paper-a-altitude-4E/revision-energies-20261125/current/Figure_S1.pdf",
+      "png_path": "results/paper_a_energies_r1/p4_figures/Figure_S1.png",
+      "pdf_sha256": "afa50ceee7345853f2e33b0af8897ff62f5fa2d11611d5a2e8a1b306a36575ec",
+      "png_sha256": "fc88d2e24df0bcb8cd67e7d9b59ad595e8808f024732f549895ce0ed6e97e7cb"
+    },
+    {
+      "figure": "Figure_4",
+      "pdf_path": "docs/papers/paper-a-altitude-4E/revision-energies-20261125/current/Figure_4.pdf",
+      "png_path": "results/paper_a_energies_r1/p4_figures/Figure_4.png",
+      "pdf_sha256": "096501b2c37471afb89123ae4a63de02fcfb8df76d443a75c4343bc3066bccbc",
+      "png_sha256": "6f42040b8683f9cba70a8dd7fd2aee384f9e9b5630661faee84d91234b01c603"
+    },
+    {
+      "figure": "Figure_5",
+      "pdf_path": "docs/papers/paper-a-altitude-4E/revision-energies-20261125/current/Figure_5.pdf",
+      "png_path": "results/paper_a_energies_r1/p4_figures/Figure_5.png",
+      "pdf_sha256": "a73c3f3e0eb3159a9d1b915670d3fc0e7a288fb7ca4eb3d99e44fdc1aa81ce5d",
+      "png_sha256": "80109edb54bcce05a9a4889cb872d4e702b957714868eee846e91ddd7d8cbcc5"
+    },
+    {
+      "figure": "Figure_6",
+      "pdf_path": "docs/papers/paper-a-altitude-4E/revision-energies-20261125/current/Figure_6.pdf",
+      "png_path": "results/paper_a_energies_r1/p4_figures/Figure_6.png",
+      "pdf_sha256": "249b512a8b59c72122b22a8300d838f8815bcccde07e3a7fe63f71d8bed7cd88",
+      "png_sha256": "84acbe6e2bb40a4f6860ff93427454d8a390e2085cedc3226ca185ca06c0545f"
+    },
+    {
+      "figure": "Figure_7",
+      "pdf_path": "docs/papers/paper-a-altitude-4E/revision-energies-20261125/current/Figure_7.pdf",
+      "png_path": "results/paper_a_energies_r1/p4_figures/Figure_7.png",
+      "pdf_sha256": "03d6daa0693cf545dca6ab31d3131d74e67288a17526d9118e308463b5271c17",
+      "png_sha256": "1fa70517f3b4440c0e4b191e37f40aadeba7e6f157707d39ed0a9673bf055ab6"
+    },
+    {
+      "figure": "Figure_8",
+      "pdf_path": "docs/papers/paper-a-altitude-4E/revision-energies-20261125/current/Figure_8.pdf",
+      "png_path": "results/paper_a_energies_r1/p4_figures/Figure_8.png",
+      "pdf_sha256": "1b4c0a60afa0f6d73042d56ac3aef8ec95fe1f84f6a64b604b6c5d42a36a1102",
+      "png_sha256": "2c5babb33a84753057e23bb4d7b45838b73099a85a535999f006594a2c7073d0"
+    },
+    {
+      "figure": "Figure_9",
+      "pdf_path": "docs/papers/paper-a-altitude-4E/revision-energies-20261125/current/Figure_9.pdf",
+      "png_path": "results/paper_a_energies_r1/p4_figures/Figure_9.png",
+      "pdf_sha256": "54ee230c16c1729474fdfd1899c42fb2b070d7d6af9bdbda14348909a562896a",
+      "png_sha256": "25b6ff7651152c94631efb485008e57ea7b3c85eb65812eae910b2f28c1cd0ba"
+    },
+    {
+      "figure": "Figure_10",
+      "pdf_path": "docs/papers/paper-a-altitude-4E/revision-energies-20261125/current/Figure_10.pdf",
+      "png_path": "results/paper_a_energies_r1/p4_figures/Figure_10.png",
+      "pdf_sha256": "8d17f7cba3de0a41d53af59098e14dec6bb886747a578d13fab62549e3599694",
+      "png_sha256": "856202e0c0d42de9a44ee9e27d789e050bf1ee163653152d956bde9dfe83de84"
+    },
+    {
+      "figure": "Figure_11",
+      "pdf_path": "docs/papers/paper-a-altitude-4E/revision-energies-20261125/current/Figure_11.pdf",
+      "png_path": "results/paper_a_energies_r1/p4_figures/Figure_11.png",
+      "pdf_sha256": "d482b594480a230caa9d80094c112470aae2c31f365c6ac35e038970311a4213",
+      "png_sha256": "0ef162ccaa98d6feb24cd1c0bb37adf8fbc32dc847b711dcf771e5b3be79b139"
+    }
+  ]
+}
